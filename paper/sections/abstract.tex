@@ -1,9 +1,11 @@
 \begin{abstract}
 Language agents that work across many sessions keep a running memory: after each session a model rewrites a bounded summary of everything so far.
-We ask which claims such a memory loses, and show that it is not random.
+We ask which claims such a memory loses, and show that the loss is systematic.
 We introduce \sys{}, a controlled benchmark in which every claim's content, wording and last mention are held fixed while only the number of times it is mentioned is varied.
-Across four domains and four open models, a warning, precondition or objection voiced once is far less likely to survive iterative summarisation than the same claim voiced four times, while a full-context reader shows no such gap; the effect is specific to rewriting, absent under truncation, and survives a schedule that removes the first-mention confound, LLM-naturalised dialogues, and a fixed external reader, so it lives in the memory rather than in the model that reads it.
-Prompting the summariser to preserve warnings helps strong models but leaves small models, tight budgets and typed compaction strongly frequency-biased.
-We propose \ledger{}, which extracts claims from each new session, consolidates paraphrases in code, and evicts by a type tier rather than by support.
-At equal word budget it recovers 6--54 points of accuracy on single-mention critical claims over rolling summarisation and never underperforms the strongest prompt-only baseline on them.
+Across four domains, a warning, precondition or objection voiced once is far less likely than the same claim voiced four times to survive iterative summarisation by Qwen2.5 models, while a full-context reader shows no such gap.
+The effect is absent under truncation, and it survives a schedule that removes the first-mention confound, naturalised dialogues, and a fixed external reader, so it lives in the memory rather than in the model that reads it.
+Losing such a claim also changes decisions: agents proceed past forgotten warnings or leave the decision unmade.
+Prompting the summariser to preserve warnings helps only a larger model with budget to spare.
+We propose \ledger{}, which extracts claims from each new session, merges paraphrases in code, and evicts by claim type rather than by repetition.
+At equal word budget it recovers 6--54 points of accuracy on single-mention critical claims over rolling summarisation, and matches or exceeds the prompted baseline in every model--budget setting.
 \end{abstract}

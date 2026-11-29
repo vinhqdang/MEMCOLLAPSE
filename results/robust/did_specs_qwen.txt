@@ -1,0 +1,8 @@
+Qwen2.5-1.5B-Instruct    critical   B=80  base=+0.047(p=0.0019) fe_time=+0.047(p=0.0019) fe_dlg=+0.047(p=0.0022) block=+0.047(p=0.0012) load=+0.047(p=0.0019)
+Qwen2.5-1.5B-Instruct    critical   B=160 base=+0.176(p=1.2e-27) fe_time=+0.176(p=1.3e-27) fe_dlg=+0.176(p=6.9e-27) block=+0.176(p=4.6e-22) load=+0.176(p=1.2e-27)
+Qwen2.5-1.5B-Instruct    incidental B=80  base=+0.041(p=0.00047) fe_time=+0.041(p=0.00048) fe_dlg=+0.041(p=0.00058) block=+0.041(p=0.00032) load=+0.041(p=0.00047)
+Qwen2.5-1.5B-Instruct    incidental B=160 base=+0.161(p=3.6e-30) fe_time=+0.161(p=4e-30) fe_dlg=+0.161(p=2.6e-29) block=+0.161(p=2.3e-26) load=+0.161(p=3.6e-30)
+Qwen2.5-7B-Instruct@nf4  critical   B=80  base=-0.013(p=0.25) fe_time=-0.013(p=0.25) fe_dlg=-0.013(p=0.26) block=-0.013(p=0.22) load=-0.013(p=0.25)
+Qwen2.5-7B-Instruct@nf4  critical   B=160 base=+0.052(p=0.00045) fe_time=+0.052(p=0.00045) fe_dlg=+0.052(p=0.00054) block=+0.052(p=0.0015) load=+0.052(p=0.00045)
+Qwen2.5-7B-Instruct@nf4  incidental B=80  base=-0.027(p=0.0096) fe_time=-0.027(p=0.0097) fe_dlg=-0.027(p=0.011) block=-0.027(p=0.0096) load=-0.027(p=0.0096)
+Qwen2.5-7B-Instruct@nf4  incidental B=160 base=+0.034(p=0.015) fe_time=+0.034(p=0.015) fe_dlg=+0.034(p=0.016) block=+0.034(p=0.024) load=+0.034(p=0.015)

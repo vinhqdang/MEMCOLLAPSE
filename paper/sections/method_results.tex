@@ -1,8 +1,6 @@
 \section{Keeping What Was Said Once}
 \label{sec:method-results}
 
-% Numbers from results/methods/analysis/*.txt; final tables TODO.
-
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
@@ -13,23 +11,24 @@ Strategy & $B{=}80$ & $B{=}160$ & $B{=}80$ & $B{=}160$ \\
 rolling          & .17 & .17 & .12 & .17 \\
 rolling-imp      & .18 & .21 & .40 & .70 \\
 typed            & .20 & .19 & .31 & .46 \\
+ace              & .13 & .22 & .03 & .13 \\
 ledger-protected & .18 & .42 & .44 & .71 \\
 \ledger{}        & \textbf{.23} & \textbf{.48} & \textbf{.62} & \textbf{.71} \\
 \midrule
 full context     & .96 & .96 & .94 & .94 \\
 \bottomrule
 \end{tabular}
-\caption{Accuracy on single-mention critical claims after their last mention, at the checkpoints where full context was also probed. 95\% dialogue-clustered bootstrap CIs are within $\pm$0.04 for Qwen-1.5B ($n{=}1092$ per cell) and $\pm$0.06 for Qwen-7B ($n{=}819$).}
+\caption{Accuracy on single-mention critical claims after their last mention, at the checkpoints where full context was also probed. Qwen-7B is evaluated on Heron, city and science. 95\% dialogue-clustered bootstrap CIs are within $\pm$0.045 for Qwen-1.5B ($n{=}1092$ per cell) and $\pm$0.065 for Qwen-7B ($n{=}819$).}
 \label{tab:f1}
 \end{table}
 
 \paragraph{\ledger{} rescues single-mention claims.}
-Against rolling on the same cells, \ledger{} raises single-mention critical accuracy by $+0.315$ (Qwen-1.5B, $B{=}160$, $p<10^{-30}$) and $+0.50$ to $+0.54$ (Qwen-7B, both budgets), and is significant in every domain at $B{=}160$.
+Table~\ref{tab:f1} reads off the target cell. Against rolling on the same cells, \ledger{} raises single-mention critical accuracy by $+0.315$ (Qwen-1.5B, $B{=}160$, $p<10^{-30}$) and $+0.50$ to $+0.54$ (Qwen-7B, both budgets), and is significant in every domain at $B{=}160$.
 
 \paragraph{When the prompt fix is enough.}
 Directly against rolling-imp, \ledger{} gains on single-mention critical claims at Qwen-1.5B ($+0.05$ at $B{=}80$, $+0.28$ at $B{=}160$) and at Qwen-7B with $B{=}80$ ($+0.22$); at Qwen-7B with $B{=}160$ the two are tied ($+0.02$, n.s.).
 A capable summariser with room to spare follows the instruction to keep warnings; a weak summariser, or a tight budget, does not.
-\ledger{} never loses on the target cell.
+\ledger{} matches or exceeds rolling-imp in all four model--budget settings.
 
 \paragraph{Better memory, better decisions.}
 The gains carry over to the decision probes of \S\ref{sec:findings}.
@@ -41,6 +40,6 @@ Typed compaction raises critical accuracy overall but mainly for repeated claims
 
 \paragraph{Ablations.}
 Eviction by support reproduces the frequency gradient (slope $+0.20$ to $+0.33$).
-The middle tier for decisions matters when the top tier must be evicted (Qwen-7B $B{=}80$: $+0.18$ on single-mention claims over the flat tier) and is neutral otherwise.
+The middle tier for decisions helps most when the top tier must be evicted (Qwen-7B, $B{=}80$: $+0.18$ on single-mention claims over the flat tier, ledger-protected), adds $+0.05$ to $+0.06$ for Qwen-1.5B, and is neutral for Qwen-7B at $B{=}160$.
 Rendering provenance costs budget and lowers accuracy.
-Protecting critical claims has a price on incidental ones for the small model: \ledger{} lowers Qwen-1.5B's incidental accuracy by 0.06--0.09 relative to rolling, whereas for Qwen-7B the effect is neutral to positive.
+Protecting critical claims costs incidental ones at the larger budget: relative to rolling, \ledger{} lowers incidental accuracy by $0.075$ (Qwen-1.5B) and $0.065$ (Qwen-7B) at $B{=}160$, and by at most $0.03$ at $B{=}80$; against rolling-imp it is slightly better on incidental claims for Qwen-7B.

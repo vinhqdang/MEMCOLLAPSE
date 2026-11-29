@@ -29,7 +29,7 @@ All strategies get the same hard word budget and the same reader.
 \begin{itemize}
 \item \textbf{rolling}: generic rolling summary (\S\ref{sec:benchmark}).
 \item \textbf{rolling-imp}: the rolling prompt plus an instruction to preserve every warning, condition, requirement and dissent even if mentioned once, and to drop routine progress first: a deliberately strong prompt-only fix.
-\item \textbf{typed}: rewrite under fixed headings (constraints \& warnings, disagreements, decisions, status, other), our re-implementation of type-aware compaction \citep{zerhoudi2026compaction}.
+\item \textbf{typed}: rewrite under fixed headings (constraints \& warnings, disagreements, decisions, status, other), our re-implementation of type-aware compaction \citep{zerhoudi2026compaction}; it receives the same claim taxonomy as \ledger{}, but leaves eviction to the model.
 \item \textbf{ace}: untyped notes extracted from the new session, recency eviction, in the spirit of delta updates \citep{zhang2026ace}.
 \item \textbf{ledger-supp}: \ledger{} extraction with eviction by support.
 \item \textbf{ledger-protected}: one flat protected tier (warnings, conditions, dissent and decisions).

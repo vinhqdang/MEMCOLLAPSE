@@ -13,10 +13,10 @@ y_{icdt} ={}& \alpha_c + \lambda\,(t - L_{cd}) + \beta_1 \log_2 f_{cd} + \beta_2
 \label{eq:did}
 \end{equation}
 where $m_s{=}1$ for the memory condition and $0$ for full context: a linear probability model with claim fixed effects $\alpha_c$, a control for time since the last mention $L_{cd}$, and standard errors clustered by dialogue $d$.
-$\beta_1$ is the frequency slope of the full-context reader and $\delta$ the additional slope introduced by the memory condition: the change in accuracy per doubling of frequency attributable to summarisation.
+$\beta_1$ is the frequency slope of the full-context reader and $\delta$ the additional slope introduced by the memory condition: the change in accuracy per doubling of frequency attributable to summarisation. We write $\delta_{\text{crit}}$ and $\delta_{\text{inc}}$ for critical and incidental claims. Because the full-context reader is near ceiling, $\delta$ is close to the memory condition's own slope; the full-context arm guards against a frequency-dependent probe, not against latent difficulty. Our pre-specified primary test is $\delta_{\text{crit}}$ for Qwen2.5-1.5B at $B{=}160$, pooled over domains; all other tests are corrected with Benjamini--Hochberg.
 We report $\delta$ on the probability scale because the full-context reader is near ceiling, where logit-scale interactions are unstable.
 As a descriptive companion we report \emph{retention}, a condition's accuracy divided by full-context accuracy, by frequency.
 
 For memory strategies (\S\ref{sec:method-results}) we compare strategy $s$ to a baseline $b$ on identical (claim, dialogue, checkpoint) cells,
-$y = \alpha_c + \gamma_t + \theta\,[s] + \varepsilon$, clustered by dialogue; $\theta$ is reported for all critical claims and separately for single-mention critical claims, the cell the paper is about.
+$y = \alpha_c + \gamma_t + \theta\,\mathbb{1}[s] + \varepsilon$, where $\gamma_t$ are checkpoint effects and $\mathbb{1}[s]$ indicates strategy $s$, clustered by dialogue; $\theta$ is reported for all critical claims and separately for single-mention critical claims, the cell the paper is about.
 Within-strategy frequency slopes use the same specification with $\log_2 f$ and time since last mention.

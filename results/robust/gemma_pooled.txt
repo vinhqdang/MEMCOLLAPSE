@@ -1,0 +1,4 @@
+gemma-4-E4B-it@nf4       critical   B=80  logit DiD=-0.925 (p=0.0373) | prob slopes full=+0.006 roll=+0.082 DiD=+0.075 (p=2.52e-05) | retention f1=0.34 f2=0.40 f4=0.50 | n=6472
+gemma-4-E4B-it@nf4       critical   B=160 logit DiD=-1.188 (p=0.0084) | prob slopes full=+0.006 roll=+0.025 DiD=+0.020 (p=0.111) | retention f1=0.27 f2=0.31 f4=0.32 | n=6472
+gemma-4-E4B-it@nf4       incidental B=80  logit DiD=-1.456 (p=0.0135) | prob slopes full=+0.009 roll=+0.008 DiD=-0.001 (p=0.906) | retention f1=0.04 f2=0.02 f4=0.06 | n=6360
+gemma-4-E4B-it@nf4       incidental B=160 logit DiD=-1.428 (p=0.0181) | prob slopes full=+0.009 roll=+0.011 DiD=+0.003 (p=0.785) | retention f1=0.05 f2=0.04 f4=0.07 | n=6360

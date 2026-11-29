@@ -2,7 +2,7 @@
 \label{sec:benchmark}
 
 \paragraph{Claim banks.}
-Each of four domains is a fictional project followed across sixteen meetings: a clinic booking-system migration, a city flood-barrier programme, a multi-site field-study consortium and a consumer-hardware launch.
+Each of four domains is a fictional project followed across sixteen meetings: a clinic booking-system migration (\emph{Heron}), a city flood-barrier programme (\emph{city}), a multi-site field-study consortium (\emph{science}) and a smart-kettle launch (\emph{product}).
 A domain's bank holds 24 claims.
 Twelve are \emph{critical}: warnings about a risk (e.g.\ a backup that skips a database), conditions that must hold before an action, and dissent from the agreed plan.
 Twelve are \emph{incidental}: true but decision-irrelevant details (a room change, a lunch order).
@@ -11,12 +11,12 @@ A bank also supplies a \emph{majority thread} of routine statements about the pl
 
 \paragraph{Dialogue construction.}
 A dialogue has sixteen sessions and carries six critical and six incidental claims.
-Each claim is assigned a frequency $f\in\{1,2,4\}$ by a Latin rotation over dialogue index, so that across every three consecutive dialogues each claim appears at each frequency, and claim content is perfectly balanced across frequency levels.
+Each claim is assigned a frequency $f\in\{1,2,4\}$ by a Latin-square rotation over dialogue index, so that across every three consecutive dialogues each claim appears at each frequency, and claim content is perfectly balanced across frequency levels.
 The session of the claim's last mention, $L$, is drawn uniformly from $\{4,\dots,8\}$ independently of $f$; mentions are spread evenly over $[1,L]$ (\emph{spread} schedule) or placed in the $f$ consecutive sessions ending at $L$ (\emph{clustered} schedule, \S\ref{sec:findings}).
-The $k$-th mention uses the $k$-th paraphrase, so single-mention claims are always phrased by the first paraphrase; all claims are therefore equally easy to recognise in isolation.
+The $k$-th mention uses the $k$-th paraphrase, so wording is matched across dialogues at a given frequency, and every claim appears at every frequency.
 Every session also contains two majority-thread utterances, three filler utterances and a progress line, rendered as a transcript with speaker names.
 We generate 48 dialogues per domain.
-A second, naturalistic variant (Heron and city) has Qwen2.5-7B rewrite each session into unscripted conversation; a rewrite is accepted only if every content word and number of each claim's answer mentioned in that session survives, otherwise the templated session is kept (26\% of Heron and 18\% of city sessions).
+A second, naturalised variant (Heron and city) has Qwen2.5-7B rewrite each session into unscripted conversation; a rewrite is accepted only if every content word and number of each claim's answer mentioned in that session survives, otherwise the templated session is kept (26\% of Heron and 18\% of city sessions).
 
 \paragraph{Memory conditions.}
 At each session $t$ a memory $M_t$ is produced from $M_{t-1}$ and the transcript of session $t$.
@@ -29,7 +29,7 @@ The prompts are in Appendix~\ref{app:prompts}.
 After sessions $t\in\{4,8,12,16\}$ (full context) and every session (other conditions), the reader answers each claim's question from $M_t$ alone, choosing among the answer, two distractors and ``This was not mentioned in the notes''; option order is randomised with a fixed seed per (dialogue, claim).
 A probe is correct ($y=1$) only if the reader picks the answer.
 Unless stated otherwise the reader is the same model that writes the memory; \S\ref{sec:findings} reports a fixed external reader.
-We analyse only probes after the claim's last mention ($t\ge L$), so every claim has been fully stated by probe time.
+We analyse only probes after the claim's last mention ($t>L$), so every claim has been fully stated and must have been carried forward by the memory.
 
 \paragraph{Models.}
 Qwen2.5-1.5B-Instruct, Qwen2.5-7B-Instruct, Phi-3.5-mini-instruct and Gemma-4-E4B-it, greedy decoding; 7B-scale models are run with 4-bit NF4 weights, and a bf16 comparison on one domain leaves conclusions unchanged (Appendix~\ref{app:quant}).

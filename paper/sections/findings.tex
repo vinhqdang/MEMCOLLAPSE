@@ -1,55 +1,72 @@
 \section{Rolling Memory Erases What Is Said Once}
 \label{sec:findings}
 
-\paragraph{Main result.}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/retention.pdf}
-\caption{Accuracy after a claim's last mention as a function of how often it was mentioned ($B{=}160$, pooled over four domains). Full context is flat in $f$; the rolling summary keeps what was repeated. Truncation keeps only the most recent text and is flat as well. Bars: 95\% dialogue-clustered bootstrap CIs.}
+\caption{Accuracy after a claim's last mention by number of mentions $f$ ($B{=}160$, pooled over four domains). Full context is flat in $f$; the rolling summary keeps what was repeated. Truncation keeps only the latest $B$ words and sits near the guessing floor. Bars: 95\% dialogue-clustered bootstrap CIs.}
 \label{fig:retention}
 \end{figure}
-Figure~\ref{fig:retention} shows the central result.
-With the full transcript in context, accuracy is near ceiling and flat in frequency: the full-context slope is $+0.006$ to $+0.013$ per doubling for Qwen2.5-1.5B.
-After sixteen rounds of rolling summarisation the same claims are scored very differently depending on how often they were said.
-For Qwen2.5-1.5B at $B{=}160$, $\delta$ is positive and significant in every domain for both critical and incidental claims (critical: Heron $+0.27$, city $+0.10$, science $+0.15$, product $+0.19$, all $p\le .002$).
-A critical claim voiced once keeps 4--22\% of its full-context accuracy; voiced four times, 36--75\%.
 
-The effect is not confined to the smallest model, but its shape depends on what else the summariser attends to.
-Qwen2.5-7B shows the same pattern more weakly: $\delta_{\text{crit}}=+0.105$ on Heron ($p=.002$) and $+0.034$ pooled over the other three domains ($p=.03$), with the gradient flattening because it keeps few claims of any frequency (Figure~\ref{fig:retention}, bottom).
-Gemma-4-E4B retains by importance rather than repetition: it keeps critical claims far more often than incidental ones, and $\delta$ is significant only at $B{=}80$ on two domains (city $+0.081$, science $+0.120$).
-Phi-3.5-mini erases most claims regardless of frequency, leaving no summarisation-specific slope on critical claims.
-Frequency-driven erasure is therefore the default behaviour of a summariser that has no other signal for what matters, and it is strongest exactly where a small model is asked to compress hard.
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{critical} & \multicolumn{2}{c}{incidental} \\
+Writer & Condition & $B{=}80$ & $B{=}160$ & $B{=}80$ & $B{=}160$ \\
+\midrule
+Qwen-1.5B & 4 domains   & \textbf{.047} & \textbf{.176} & \textbf{.041} & \textbf{.161} \\
+Qwen-7B   & 4 domains   & $-$.013 & \textbf{.052} & \textbf{$-$.027} & \textbf{.034} \\
+Gemma-E4B & 4 domains   & \textbf{.075} & .020 & $-$.001 & .003 \\
+Phi-3.5   & 4 domains   & \textbf{$-$.043} & $-$.016 & $-$.019 & \textbf{.057} \\
+\midrule
+Qwen-1.5B & clustered   & \textbf{.086} & \textbf{.155} & .042 & \textbf{.130} \\
+Qwen-1.5B & naturalised & \textbf{.044} & \textbf{.140} & .019 & \textbf{.099} \\
+Qwen-1.5B & 7B reader   & .046 & \textbf{.255} & \textbf{.074} & \textbf{.198} \\
+\midrule
+Qwen-1.5B & decisions   & $-$.017 & \textbf{.079} & -- & -- \\
+Qwen-7B   & decisions   & $-$.004 & \textbf{.052} & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Summarisation-specific frequency effect $\delta$ (Eq.~\ref{eq:did}): extra accuracy per doubling of $f$ under rolling memory relative to full context. Bold: $q<.05$ after Benjamini--Hochberg correction over all 32 tests in the table; a negative value means memory flattens the frequency slope of the full-context reader. Clustered and 7B-reader rows: Heron; naturalised: Heron and city.}
+\label{tab:did}
+\end{table}
+
+\paragraph{Main result.}
+With the full transcript in context, accuracy is near ceiling and flat in frequency (Figure~\ref{fig:retention}): the full-context slope on critical claims is $+0.005$ to $+0.020$ per doubling for Qwen2.5-1.5B.
+After sixteen rounds of rolling summarisation, the same claims fare very differently depending on how often they were said.
+Our pre-specified primary test, $\delta_{\text{crit}}$ for Qwen2.5-1.5B pooled over domains at $B{=}160$, is $+0.176$ ($p<10^{-26}$; Table~\ref{tab:did}), and the effect is significant in each of the four domains separately (Heron $+0.27$, city $+0.10$, science $+0.15$, product $+0.19$, all $p\le.002$).
+A critical claim voiced once keeps 7--22\% of its full-context accuracy; voiced four times, 40--75\%.
+At $B{=}80$ the gradient is compressed because the small model erases nearly everything; at $B{=}160$ there is room to keep something, and the summariser keeps what was repeated.
+
+\paragraph{Model differences.}
+Qwen2.5-7B shows the same pattern more weakly ($\delta_{\text{crit}}=+0.052$ at $B{=}160$).
+Gemma-4-E4B keeps critical claims far more often than incidental ones and shows a frequency effect on them only at $B{=}80$; on product at $B{=}160$ it fails differently, writing notes for the newest meeting only and keeping ${\sim}6\%$ of claims at every frequency.
+Phi-3.5-mini erases most claims regardless of frequency, and its full-context reader is itself frequency-sensitive (slope $+0.07$), so its $\delta$ is near zero or negative.
+Frequency bias thus appears when the summariser has no stronger cue to importance, and is strongest when a small model must compress hard.
 
 \paragraph{Controls.}
-Truncation, which keeps the most recent text verbatim, is flat in frequency (Figure~\ref{fig:retention}), so the gradient is not a recency effect; an empty memory scores 0--19\%, the floor set by guessing and by the ``not mentioned'' option.
-Under the spread schedule a repeated claim is also introduced earlier, so frequency could stand in for time in memory.
-The clustered schedule removes this: all $f$ mentions fall in the sessions just before $L$, so a four-mention claim enters memory later, not earlier, than a single-mention one.
-The gradient survives: for Qwen-1.5B on Heron, $\delta_{\text{crit}}=+0.155$ at $B{=}160$ ($p<10^{-6}$) and $+0.086$ at $B{=}80$ ($p=.003$), incidental $+0.130$ at $B{=}160$ ($p<10^{-4}$).
+Truncation keeps the latest $B$ words, which after the last mention rarely contain the claim; it sits at the floor set by an empty memory (0--19\%) and so rules out only a crude recency account.
+The stronger controls are the following three.
+\emph{First mention.} Under the spread schedule a repeated claim is also introduced earlier. The clustered schedule places all $f$ mentions in the sessions just before $L$, so a four-mention claim enters memory later than a single-mention one; $\delta_{\text{crit}}$ remains $+0.155$.
+\emph{Specification.} With dialogue fixed effects, a control for the frequencies of the other claims in the dialogue (which compete for the same budget), fixed effects for checkpoint and time since last mention, or clustering by Latin-square block, the pooled Qwen estimates in Table~\ref{tab:did} are unchanged to three decimals and no significance decision changes.
+\emph{Wording.} Repeated claims expose more paraphrases, but their maximum content-word overlap with the probe rises only from 0.76 to 0.80 on average from $f{=}1$ to $f{=}4$, while full-context accuracy is flat.
 
-\paragraph{Budget.}
-At $B{=}80$ rolling erases nearly everything for small models, so the frequency gradient is compressed; the gradient is clearest at $B{=}160$, where there is room to keep something and the summariser chooses what was repeated.
-
-\paragraph{A second failure: wholesale overwrite.}
-On product at $B{=}160$, Gemma writes notes for the newest meeting only, keeping ${\sim}6\%$ of claims at every frequency. We report this frequency-independent failure separately.
-
-\paragraph{The writer, not the reader.}
-If small models were merely poor at reading notes, the frequency gradient could come from the reader.
-We re-probe every writer's Heron memories with one fixed reader (Qwen2.5-7B, NF4) and compare with the same reader's full-context probes.
-The gradient is a property of the memory: Qwen-1.5B memories read by the 7B reader give $\delta_{\text{crit}}=+0.255$ at $B{=}160$ ($p<10^{-13}$; self-read: $+0.272$), with single-mention critical claims keeping 5\% of full-context accuracy against 64\% at $f{=}4$; incidental $+0.198$.
-Phi-3.5 memories show a weaker gradient (incidental $+0.101$, $p=.005$; critical $+0.044$ to $+0.061$, $p\ge.06$), and Gemma memories none ($|\delta|\le0.016$), matching their self-read profiles.
-
-\paragraph{Naturalistic dialogues.}
+\paragraph{Naturalised dialogues.}
 Templated lines could make repeated claims easy to spot.
-We therefore re-ran Qwen-1.5B on the naturalised Heron and city dialogues (\S\ref{sec:benchmark}).
-Full context stays flat in frequency (slopes $\le+0.008$), and rolling memory again rewards repetition: at $B{=}160$, $\delta_{\text{crit}}=+0.218$ on Heron ($p<10^{-11}$; templated $+0.27$) and $+0.062$ on city ($p=.047$; templated $+0.10$), pooled $+0.140$ ($p<10^{-8}$).
-Single-mention critical claims keep 17\% of full-context accuracy, four-mention ones 46\%.
-On city, rolling memory over the naturalised text erases almost all incidental claims (5--12\% at every frequency), which leaves no gradient to measure.
+On the naturalised Heron and city dialogues (\S\ref{sec:benchmark}), full context stays flat on critical claims (slopes $\le+0.008$) and Qwen2.5-1.5B's rolling memory again rewards repetition ($\delta_{\text{crit}}=+0.140$ at $B{=}160$), somewhat less than on templated text (Heron $+0.22$ vs.\ $+0.27$; city $+0.06$ vs.\ $+0.10$).
+On city the memory erases nearly all incidental claims (5--12\% at every frequency), leaving no gradient to measure.
+
+\paragraph{Fixed external reader.}
+If small models were merely poor at reading notes, the gradient could come from the reader.
+We re-probe every writer's Heron memories with one fixed reader, Qwen2.5-7B, and compare with the same reader's full-context probes.
+Qwen2.5-1.5B's memories give the 7B reader $\delta_{\text{crit}}=+0.255$ at $B{=}160$ ($p<10^{-13}$), close to the $+0.265$ when the 1.5B model reads its own notes; single-mention critical claims keep 5\% of full-context accuracy against 64\% at $f{=}4$.
+Phi-3.5 memories show a weaker gradient and Gemma memories none, matching their own-reader profiles, so the gradient is a property of the memory.
 
 \paragraph{From recall to decisions.}
-Recognising a claim is not the same as acting on it.
-For each critical claim we wrote a decision question that puts the agent in front of the choice the claim bears on (\emph{``The team plans to wipe the old servers and rely on the nightly backup. What should they do first?''}), with four options: the action that applies the claim, a lure that proceeds as if the claim had never been raised, an action built on a wrong detail, and ``not mentioned''.
-With the full transcript both models choose the right action 91--99\% of the time.
-Under rolling memory at $B{=}160$, a single-mention claim leads to the right action only 34\% (Qwen-1.5B) and 16\% (Qwen-7B) of the time, and the frequency gradient carries over to decisions ($\delta=+0.079$, $p<10^{-5}$, and $+0.052$, $p<.001$, pooled over four domains).
+For each critical claim we wrote a decision question that puts the agent in front of the choice the claim bears on (\emph{``The team plans to wipe the old servers and rely on the nightly backup. What should they do first?''}), with four options: the action that applies the claim, a lure that proceeds as if the claim had never been raised, an action built on a wrong detail, and ``not mentioned'' (Appendix~\ref{app:bank}).
+With the full transcript both Qwen models choose the right action 91--99\% of the time.
+Under rolling memory at $B{=}160$, a single-mention claim leads to the right action only 34\% (Qwen2.5-1.5B) and 16\% (Qwen2.5-7B) of the time, and the frequency effect carries over to decisions (Table~\ref{tab:did}).
 The two models fail differently.
-Qwen-1.5B takes the lure in 15\% of single-mention cases against 2\% with full context, proceeding as planned past a warning it has forgotten.
-Qwen-7B never takes the lure; it answers that the notes are silent (83\%), which is safer but still leaves the decision unmade.
+Qwen2.5-1.5B takes the lure in 15\% of single-mention cases against 2\% with full context, proceeding as planned past a warning it has forgotten.
+Qwen2.5-7B never takes the lure; in 83\% of cases it answers that the notes are silent, which is safer but leaves the decision unmade.

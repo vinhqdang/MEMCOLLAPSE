@@ -49,7 +49,7 @@ against full context at shared checkpoints, on the probability scale (logit DiD 
 near the full-context ceiling; gemma separates).
 
 Heron, B=160, prob-scale slope per doubling of frequency (full -> rolling, DiD p):
-- Qwen2.5-1.5B critical +0.006 -> +0.272 (p=4e-19); incidental +0.036 -> +0.219 (p=7e-10)
+- Qwen2.5-1.5B critical +0.006 -> +0.272 (p=4e-19); incidental +0.036 -> +0.219 (p=7e-10) [these are full -> rolling SLOPES; the DiD is +0.265 crit, +0.183 incid]
 - Qwen2.5-7B   critical +0.019 -> +0.185 (p=2e-5);  incidental +0.021 -> +0.116 (p=1e-4)
 - Phi-3.5      critical n.s.; incidental +0.016 -> +0.133 (p=0.003)
 - gemma-4-E4B  n.s. (importance-driven retention; incidental nearly all erased)
@@ -86,7 +86,7 @@ City incidental: rolling erases nearly everything (5-12% retention), so there is
 ## Fixed reader (Qwen2.5-7B NF4 re-probes every writer's Heron memories)
 
 Results are in results/reader/analysis_q7b_reader.txt.
-- Qwen-1.5B writer: crit DiD at B=160 is +0.255 (p=3e-14), versus +0.272 when it reads its own memories.
+- Qwen-1.5B writer: crit DiD at B=160 is +0.255 (p=3e-14), versus a self-read DiD of +0.265.
 - Phi writer: only incidental is significant (+0.101).
 - gemma writer: no effect.
 

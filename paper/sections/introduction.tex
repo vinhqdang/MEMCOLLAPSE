@@ -14,23 +14,22 @@ What is not known is \emph{which} information is lost and \emph{why}.
 Observational evidence suggests that frequency matters: concerns raised once are the ones single-pass summaries drop \citep{tamme2027voice}, and summarisers behave like a majority vote \citep{tian2026rgmem}.
 But in natural data a claim's frequency is confounded with its content, its speaker, its recency and its position, so these observations cannot say whether repetition itself protects a claim.
 
-We isolate it.
-\sys{} generates multi-session meeting dialogues from fixed claim banks in which each claim's content and paraphrases are fixed and counterbalanced across dialogues, and only its mention frequency $f\in\{1,2,4\}$ varies; the session of its last mention is drawn independently of $f$.
-Because the same claim appears at every frequency in different dialogues, and because a full-context reader is probed on the same questions, we can estimate the effect of frequency that is specific to iterative summarisation as a difference-in-differences.
+To isolate it, \sys{} generates multi-session meeting dialogues from fixed claim banks in which each claim's content and paraphrases are fixed and counterbalanced across dialogues, and only its mention frequency $f\in\{1,2,4\}$ varies; the session of its last mention is drawn independently of $f$.
+Because the same claim appears at every frequency in different dialogues, and because a full-context reader is probed on the same questions, we can estimate the effect of frequency that is specific to iterative summarisation as a difference-in-differences $\delta$ (\S\ref{sec:analysis}): the frequency slope under memory minus the slope under full context.
 
 We find that repetition protects a claim, and that this protection is created by the summariser.
 With the full transcript, readers answer equally well whether a claim was said once or four times.
-After sixteen rounds of rolling summarisation at a 160-word budget, Qwen2.5-1.5B keeps 4--22\% of its full-context accuracy on critical claims that were voiced once, and 36--75\% on the same claims voiced four times; the gap appears in every domain, survives LLM-naturalised dialogues, and persists when a stronger model reads the weak model's notes.
-Truncation, which keeps the most recent text verbatim, shows no such gap.
-Losing a single-mention warning also changes decisions: the small model proceeds as planned past a forgotten warning six to seven times as often as with full context, while the larger one declines to decide at all.
+After sixteen rounds of rolling summarisation at a 160-word budget, Qwen2.5-1.5B keeps under a quarter of its full-context accuracy on critical claims that were voiced once, and up to three quarters on the same claims voiced four times; the gap appears in every domain, survives naturalised dialogues, and persists when a stronger model reads the weak model's notes.
+The effect is weaker in Qwen2.5-7B and largely absent in Gemma, which ranks claims by type, suggesting that frequency is the fallback cue when the summariser has no stronger one.
+Losing a single-mention warning also changes decisions: Qwen2.5-1.5B proceeds as planned past a forgotten warning in 15\% of cases against 2\% with full context, while Qwen2.5-7B mostly answers that its notes are silent.
 
-The fix this suggests is to stop letting the summariser decide what survives.
+This suggests removing the retention decision from the summariser.
 \ledger{} extracts claims from each new session without showing the model its own notes, merges paraphrases in code, and, when space runs out, evicts by claim type rather than by how often a claim was repeated.
-At equal budget it raises single-mention critical accuracy over rolling summarisation by 6 to 54 points and is never worse than a strongly prompted summariser on these claims; prompting alone is enough only for the larger model with budget to spare.
+At equal budget it raises single-mention critical accuracy over rolling summarisation in every setting we test and matches or exceeds a summariser prompted to keep warnings (rolling-imp); prompting alone is enough only for Qwen2.5-7B with budget to spare.
 
 \paragraph{Contributions.}
 \begin{itemize}
 \item \sys{}, a controlled benchmark for claim survival in iterative memory: four domains, decision-critical claim types (warnings, preconditions, dissent) with incidental controls, frequency manipulated with content held fixed, and full-context, truncation and empty-memory baselines (\S\ref{sec:benchmark}).
 \item A difference-in-differences estimate of frequency-driven erasure across four open models, with controls for first-mention timing, dialogue naturalness and the reader, and decision probes that tie erasure to wrong or missing actions (\S\ref{sec:analysis}, \S\ref{sec:findings}).
-\item \ledger{}, an extract-then-consolidate memory with tiered eviction, compared at equal budget with prompt-level, typed-compaction \citep{zerhoudi2026compaction} and delta-update \citep{zhang2026ace} baselines and ablated component by component (\S\ref{sec:method}, \S\ref{sec:method-results}).
+\item \ledger{}, an extract-then-consolidate memory with tiered eviction, compared at equal budget with prompt-level, typed-compaction (rewriting under fixed type headings; \citealp{zerhoudi2026compaction}) and delta-update (appending notes from each session; \citealp{zhang2026ace}) baselines and ablated component by component (\S\ref{sec:method}, \S\ref{sec:method-results}).
 \end{itemize}
