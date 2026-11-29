@@ -105,3 +105,17 @@ Same rolling prompt and budget, Qwen2.5-1.5B and Qwen2.5-7B-nf4, four domains (`
 - f=1 critical accuracy is about the same (one-shot .146 / .138, rolling .168 / .181).
 - Rolling loses repeated claims instead: f=4 critical one-shot .668 / .720, rolling .540 / .337.
 - Conclusion: the bias enters at the first compression. Iteration does not amplify it; rewriting erodes the repeated claims too. The amplification hypothesis is rejected, and the paper now says so.
+
+## Qwen2.5-14B NF4 rolling (city; Heron rerun queued after a download failure)
+
+`results/q14/`, `--lean` (rolling probed at 4/8/12/16 only, no truncation).
+
+| city, B=160, critical | f=1 | f=2 | f=4 | DiD |
+|---|---|---|---|---|
+| Qwen-1.5B rolling | .176 | .323 | .386 | +0.102 (p=.002) |
+| Qwen-7B rolling | .110 | .264 | .232 | +0.029 (p=.31) |
+| Qwen-14B rolling | .465 | .528 | .502 | +0.002 (p=.94) |
+
+- 14B shows no frequency effect on critical claims; it ranks by type (incidental f=1 .048, critical f=1 .465), like Gemma.
+- It still loses about half of single-mention critical claims at B=160 (.465 vs .952 full) and most at B=80 (.147).
+- Incidental B=160 still has a gradient (.048 -> .185, DiD +0.046, p=.039).
