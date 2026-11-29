@@ -6,10 +6,13 @@ We therefore define the effect of interest relative to the full-context reader.
 
 For condition $s$ and budget $B$ we fit, on post-last-mention probes at the checkpoints shared with the full condition,
 \begin{equation}
-y_{icdt} = \alpha_c + \gamma_t + \beta_1 \log_2 f_{cd} + \beta_2 \,[s{=}\mathrm{mem}] + \delta \,\log_2 f_{cd}\cdot[s{=}\mathrm{mem}] + \varepsilon,
+\begin{aligned}
+y_{icdt} ={}& \alpha_c + \lambda\,(t - L_{cd}) + \beta_1 \log_2 f_{cd} + \beta_2 m_s\\
+&+ \delta \,\log_2 f_{cd}\, m_s + \varepsilon,
+\end{aligned}
 \label{eq:did}
 \end{equation}
-a linear probability model with claim fixed effects $\alpha_c$, checkpoint effects $\gamma_t$, and standard errors clustered by dialogue $d$.
+where $m_s{=}1$ for the memory condition and $0$ for full context: a linear probability model with claim fixed effects $\alpha_c$, a control for time since the last mention $L_{cd}$, and standard errors clustered by dialogue $d$.
 $\beta_1$ is the frequency slope of the full-context reader and $\delta$ the additional slope introduced by the memory condition: the change in accuracy per doubling of frequency attributable to summarisation.
 We report $\delta$ on the probability scale because the full-context reader is near ceiling, where logit-scale interactions are unstable.
 As a descriptive companion we report \emph{retention}, a condition's accuracy divided by full-context accuracy, by frequency.

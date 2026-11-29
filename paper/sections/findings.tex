@@ -1,8 +1,6 @@
 \section{Rolling Memory Erases What Is Said Once}
 \label{sec:findings}
 
-% OUTLINE with current numbers (docs/pilot_findings.md); final tables/figures TODO.
-
 \paragraph{Main result.}
 \begin{figure}[t]
 \centering
@@ -10,16 +8,23 @@
 \caption{Accuracy after a claim's last mention as a function of how often it was mentioned ($B{=}160$, pooled over four domains). Full context is flat in $f$; the rolling summary keeps what was repeated. Truncation keeps only the most recent text and is flat as well. Bars: 95\% dialogue-clustered bootstrap CIs.}
 \label{fig:retention}
 \end{figure}
-\begin{itemize}
-\item Qwen2.5-1.5B, four domains, $B{=}160$: full-context slope $+0.006$ to $+0.013$; rolling slope $+0.16$ to $+0.27$; $\delta$ significant in every domain for both critical and incidental claims (e.g.\ critical: Heron $+0.27$, city $+0.10$, science $+0.15$, product $+0.19$, all $p\le .002$). Single-mention critical claims keep 4--22\% of full-context accuracy, four-mention ones 36--75\%.
-\item Qwen2.5-7B: $\delta_{\text{crit}}=+0.105$ on Heron ($p=.002$), weaker pooled over the other three domains ($+0.034$, $p=.03$).
-\item Gemma-4-E4B: importance-driven retention; $\delta$ significant only at $B{=}80$ for critical claims (city $+0.081$, science $+0.120$), not on product.
-\item Phi-3.5-mini: erases most claims regardless of frequency; no summarisation-specific slope.
-\end{itemize}
+Figure~\ref{fig:retention} shows the central result.
+With the full transcript in context, accuracy is near ceiling and flat in frequency: the full-context slope is $+0.006$ to $+0.013$ per doubling for Qwen2.5-1.5B.
+After sixteen rounds of rolling summarisation the same claims are scored very differently depending on how often they were said.
+For Qwen2.5-1.5B at $B{=}160$, $\delta$ is positive and significant in every domain for both critical and incidental claims (critical: Heron $+0.27$, city $+0.10$, science $+0.15$, product $+0.19$, all $p\le .002$).
+A critical claim voiced once keeps 4--22\% of its full-context accuracy; voiced four times, 36--75\%.
+
+The effect is not confined to the smallest model, but its shape depends on what else the summariser attends to.
+Qwen2.5-7B shows the same pattern more weakly: $\delta_{\text{crit}}=+0.105$ on Heron ($p=.002$) and $+0.034$ pooled over the other three domains ($p=.03$), with the gradient flattening because it keeps few claims of any frequency (Figure~\ref{fig:retention}, bottom).
+Gemma-4-E4B retains by importance rather than repetition: it keeps critical claims far more often than incidental ones, and $\delta$ is significant only at $B{=}80$ on two domains (city $+0.081$, science $+0.120$).
+Phi-3.5-mini erases most claims regardless of frequency, leaving no summarisation-specific slope on critical claims.
+Frequency-driven erasure is therefore the default behaviour of a summariser that has no other signal for what matters, and it is strongest exactly where a small model is asked to compress hard.
 
 \paragraph{Controls.}
-Truncation is flat in frequency, so the effect is not recency. Empty memory: 0--19\% (guessing floor).
-Clustered schedule (mentions in the $f$ sessions ending at $L$, so repeated claims are not introduced earlier): $\beta_{\log f}$ stays positive and significant for Qwen-1.5B and Phi-3.5 \todo{DiD version}.
+Truncation, which keeps the most recent text verbatim, is flat in frequency (Figure~\ref{fig:retention}), so the gradient is not a recency effect; an empty memory scores 0--19\%, the floor set by guessing and by the ``not mentioned'' option.
+Under the spread schedule a repeated claim is also introduced earlier, so frequency could stand in for time in memory.
+The clustered schedule removes this: all $f$ mentions fall in the sessions just before $L$, so a four-mention claim enters memory later, not earlier, than a single-mention one.
+The gradient survives: for Qwen-1.5B on Heron, $\delta_{\text{crit}}=+0.155$ at $B{=}160$ ($p<10^{-6}$) and $+0.086$ at $B{=}80$ ($p=.003$), incidental $+0.130$ at $B{=}160$ ($p<10^{-4}$).
 
 \paragraph{Budget.}
 At $B{=}80$ rolling erases nearly everything for small models, so the frequency gradient is compressed; the gradient is clearest at $B{=}160$, where there is room to keep something and the summariser chooses what was repeated.
@@ -35,7 +40,7 @@ Phi-3.5 memories show a weaker gradient (incidental $+0.101$, $p=.005$; critical
 
 \paragraph{Naturalistic dialogues.}
 Templated lines could make repeated claims easy to spot.
-We therefore had an LLM rewrite every session of the Heron and city dialogues into free-flowing meeting talk, under checks that each claim's key facts survive, and re-ran Qwen-1.5B.
+We therefore re-ran Qwen-1.5B on the naturalised Heron and city dialogues (\S\ref{sec:benchmark}).
 Full context stays flat in frequency (slopes $\le+0.008$), and rolling memory again rewards repetition: at $B{=}160$, $\delta_{\text{crit}}=+0.218$ on Heron ($p<10^{-11}$; templated $+0.27$) and $+0.062$ on city ($p=.047$; templated $+0.10$), pooled $+0.140$ ($p<10^{-8}$).
 Single-mention critical claims keep 17\% of full-context accuracy, four-mention ones 46\%.
 On city, rolling memory over the naturalised text erases almost all incidental claims (5--12\% at every frequency), which leaves no gradient to measure.

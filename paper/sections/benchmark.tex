@@ -16,7 +16,7 @@ The session of the claim's last mention, $L$, is drawn uniformly from $\{4,\dots
 The $k$-th mention uses the $k$-th paraphrase, so single-mention claims are always phrased by the first paraphrase; all claims are therefore equally easy to recognise in isolation.
 Every session also contains two majority-thread utterances, three filler utterances and a progress line, rendered as a transcript with speaker names.
 We generate 48 dialogues per domain.
-A second, naturalistic variant rewrites each session into free-flowing conversation with an LLM while preserving the claims (\S\ref{sec:findings}, \todo{results pending}).
+A second, naturalistic variant (Heron and city) has Qwen2.5-7B rewrite each session into unscripted conversation; a rewrite is accepted only if every content word and number of each claim's answer mentioned in that session survives, otherwise the templated session is kept (26\% of Heron and 18\% of city sessions).
 
 \paragraph{Memory conditions.}
 At each session $t$ a memory $M_t$ is produced from $M_{t-1}$ and the transcript of session $t$.

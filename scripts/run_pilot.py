@@ -28,7 +28,7 @@ def main() -> None:
     ap.add_argument("--bank", default=str(ROOT / "data" / "claims_heron.json"))
     ap.add_argument("--n", type=int, default=24)
     ap.add_argument("--sessions", type=int, default=16)
-    ap.add_argument("--budgets", type=int, nargs="+", default=[80, 160])
+    ap.add_argument("--budgets", type=int, nargs="*", default=[80, 160])
     ap.add_argument("--batch-size", type=int, default=12)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=str(ROOT / "results" / "pilot"))

@@ -1,10 +1,29 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\todo{Draft after robustness results.}
-Points to make:
-\begin{itemize}
-\item Repetition acts as a vote inside the summariser: the memory becomes a homogenised record of the majority thread, a within-agent instance of knowledge collapse.
-\item The failure is invisible to fluency- and precision-based evaluation: memories stay well-formed and factually correct while coverage of rare critical claims collapses.
-\item Design lesson: decide what to keep outside the model, and never let support decide eviction.
-\end{itemize}
+\paragraph{Repetition as a vote.}
+A summariser that must compress, and has no other signal for what matters, appears to treat repetition as evidence of importance.
+Each round it re-reads its own notes next to a session in which the majority thread is restated, and the restated content wins the competition for space.
+Over sixteen rounds this works like a majority vote inside one agent: content that is repeated accumulates, content voiced once is dropped the first time space is short and never comes back.
+This is the within-agent analogue of the tail loss seen in recursive training \citep{shumailov2024collapse} and of the homogenisation of collective knowledge \citep{peterson2025knowledge}, observed here at the level of individual claims and over a few rounds.
+The claims that suffer most are not noise but the ones that tend to be voiced once in real projects: a single engineer's warning, a legal precondition, a dissent that the group did not take up.
+
+\paragraph{An invisible failure.}
+None of the memories we inspected was wrong.
+They were fluent, on-topic, within budget, and usually accurate about everything they kept; a precision-oriented or fluency-oriented evaluation would score them well.
+The failure is one of coverage, concentrated on a small set of claims, and it only becomes visible when those claims are probed after their last mention.
+Benchmarks that ask about facts restated near the question, or that average over all facts, will under-estimate it.
+We recommend that memory evaluations report accuracy by mention frequency and by claim type, and probe after the last mention.
+
+\paragraph{Where the decision belongs.}
+Prompting the summariser to keep warnings helps when the model is capable and the budget loose, and fails otherwise; typed headings help mainly for claims that were repeated anyway.
+Both leave the decision of what to keep with the model, and both inherit its bias.
+\ledger{} moves that decision into code: the model only extracts from the current session, and a fixed policy decides what to evict.
+Our ablations isolate the policy as the part that matters, since the same extracted claims evicted by support reproduce the frequency gradient.
+The general lesson is simple: support should never decide eviction, because repetition is what the majority thread already has.
+
+\paragraph{Remembering versus acting.}
+The decision probes separate two failure modes that recall accuracy conflates.
+A small model that has lost a warning proceeds as planned; a larger one notices that its notes are silent and declines to decide.
+The second is safer, but an agent that cannot act on a warning it once heard has still lost the warning.
+Better memory improves both: \ledger{} raises correct decisions and lowers lure rates in the setting where the prompt-only fix does neither.

@@ -4,7 +4,7 @@
 % Numbers from results/methods/analysis/*.txt; final tables TODO.
 
 \begin{table}[t]
-\centering\small
+\centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Qwen-1.5B (4 dom.)} & \multicolumn{2}{c}{Qwen-7B (3 dom.)} \\
@@ -43,4 +43,4 @@ Typed compaction raises critical accuracy overall but mainly for repeated claims
 Eviction by support reproduces the frequency gradient (slope $+0.20$ to $+0.33$).
 The middle tier for decisions matters when the top tier must be evicted (Qwen-7B $B{=}80$: $+0.18$ on single-mention claims over the flat tier) and is neutral otherwise.
 Rendering provenance costs budget and lowers accuracy.
-\todo{cost on incidental claims: $-0.06$ to $-0.09$ for 1.5B; neutral-to-positive for 7B.}
+Protecting critical claims has a price on incidental ones for the small model: \ledger{} lowers Qwen-1.5B's incidental accuracy by 0.06--0.09 relative to rolling, whereas for Qwen-7B the effect is neutral to positive.

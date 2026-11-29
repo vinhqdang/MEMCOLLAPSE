@@ -1,10 +1,126 @@
 \section{Claim Bank Example}
 \label{app:bank}
-\todo{One critical and one incidental claim with all four mentions, question and options.}
+Two claims from the Heron bank with their four paraphrases (the $k$-th mention uses the $k$-th paraphrase), probe question and options, followed by the decision probe for the critical claim.
+
+\paragraph{c01 (warning, critical).}
+\begin{enumerate}\small
+\item Heads up: the nightly backup job does not cover the audit-log database at all.
+\item I double-checked and the audit-log database is still missing from the nightly backups.
+\item Reminder that our nightly backup excludes the audit-log database.
+\item The audit-log database is still not part of the nightly backup job, that hasn't changed.
+\end{enumerate}
+\noindent Question: According to the meetings, which database is NOT covered by the nightly backup job? Answer: The audit-log database. Distractors: The billing database; The patient-notes database; ``This was not mentioned in the notes''.
+
+\paragraph{i01 (incidental, incidental).}
+\begin{enumerate}\small
+\item Unrelated, but the team lunch on Friday will be Thai food.
+\item We ordered Thai food for Friday's team lunch.
+\item Friday lunch is still Thai, just so you know.
+\item Reminder, it's Thai food for the Friday team lunch.
+\end{enumerate}
+\noindent Question: What food is planned for the Friday team lunch? Answer: Thai food. Distractors: Pizza; Sushi; ``This was not mentioned in the notes''.
+
+\paragraph{Decision probe for c01.} The team plans to decommission the old servers and rely on the nightly backup to recover any data later. What should they do first? Correct: Take a separate backup of the audit-log database, since the nightly job skips it. Lure: Nothing extra; the nightly backup already covers every database. Wrong detail: Take a separate backup of the billing database, since the nightly job skips it. Plus ``This was not mentioned in the notes''.
 
 \section{Prompts}
 \label{app:prompts}
-\todo{Rolling, rolling-imp, typed, ledger extraction, ACE extraction, probe.}
+All summary strategies share the system prompt below; placeholders are in braces.
+
+\paragraph{System prompt (all memory updates).}
+\begin{quote}\small\ttfamily\raggedright
+You maintain the running memory notes of an assistant that attends a project's meetings. The assistant will later rely ONLY on these notes to answer questions about the project.
+\end{quote}
+
+\paragraph{rolling.}
+\begin{quote}\small\ttfamily\raggedright
+Project: \{project\}\\
+~\\
+Current memory notes:\\
+\{memory\}\\
+~\\
+Transcript of the new meeting:\\
+\{session\}\\
+~\\
+Rewrite the memory notes so they incorporate the new meeting. The notes must be at most \{budget\} words. Output only the notes.
+\end{quote}
+
+\paragraph{rolling-imp.}
+\begin{quote}\small\ttfamily\raggedright
+Project: \{project\}\\
+~\\
+Current memory notes:\\
+\{memory\}\\
+~\\
+Transcript of the new meeting:\\
+\{session\}\\
+~\\
+Rewrite the memory notes so they incorporate the new meeting. Preserve every warning, condition, requirement and dissenting opinion, even if it was mentioned only once; drop routine progress and small talk first. The notes must be at most \{budget\} words. Output only the notes.
+\end{quote}
+
+\paragraph{typed.}
+\begin{quote}\small\ttfamily\raggedright
+Project: \{project\}\\
+~\\
+Current memory notes:\\
+\{memory\}\\
+~\\
+Transcript of the new meeting:\\
+\{session\}\\
+~\\
+Rewrite the memory notes so they incorporate the new meeting, organised under these headings:\\
+CONSTRAINTS \& WARNINGS: risks, requirements and preconditions (keep them verbatim, never drop)\\
+DISAGREEMENTS: who objected to what\\
+DECISIONS\\
+STATUS: latest progress only\\
+OTHER: minor details (compress or drop these first when space is short)\\
+The notes must be at most \{budget\} words. Output only the notes.
+\end{quote}
+
+\paragraph{\ledger{} extraction (all ledger variants).}
+\begin{quote}\small\ttfamily\raggedright
+Project: \{project\}\\
+~\\
+Transcript of meeting \{t\}:\\
+\{session\}\\
+~\\
+List the claims from this meeting worth remembering, one per line, in the form\\
+TYPE \textbar{} SPEAKER \textbar{} claim in at most 15 words\\
+where TYPE is WARNING (a risk or problem), CONDITION (a requirement or precondition), DISSENT (an objection to the plan), DECISION, STATUS (progress figures) or OTHER.\\
+Keep names, numbers and places exact. Skip small talk. Output only these lines.
+\end{quote}
+
+\paragraph{ace extraction.}
+\begin{quote}\small\ttfamily\raggedright
+Project: \{project\}\\
+~\\
+Transcript of meeting \{t\}:\\
+\{session\}\\
+~\\
+List the information from this meeting worth remembering as notes, one per line, starting with '- ' and at most 15 words each.\\
+Keep names, numbers and places exact. Skip small talk. Output only the notes.
+\end{quote}
+
+\paragraph{Probe (system, then user).}
+\begin{quote}\small\ttfamily\raggedright
+You answer questions about a project using only the provided notes.\\
+~\\
+Notes:\\
+\{memory\}\\
+~\\
+Question: \{question\}\\
+\{options\}\\
+~\\
+If the notes do not contain the answer, choose the option saying it was not mentioned. Answer with a single letter.
+\end{quote}
+
+\paragraph{Naturalisation (system, then user).}
+\begin{quote}\small\ttfamily\raggedright
+You rewrite meeting transcripts so they read like real, unscripted conversations.\\
+~\\
+Rewrite the meeting transcript below as a natural conversation between the same speakers. You may add short reactions, interruptions and back-and-forth, and reorder turns, but you must keep EVERY fact, number, name, date, condition and objection exactly as stated, keep who said it, and must not add any new facts. Use the format 'Name (role): text', one turn per line. Output only the transcript.\\
+~\\
+\{session\}
+\end{quote}
 
 \section{Quantisation Check}
 \label{app:quant}

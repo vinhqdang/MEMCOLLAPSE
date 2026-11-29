@@ -1,0 +1,20 @@
+freq                                                  1      2      4
+model                 importance strategy budget                     
+Qwen2.5-1.5B-Instruct critical   full     0       0.960  0.963  0.993
+                                 rolling  80      0.136  0.186  0.341
+                                          160     0.136  0.178  0.479
+                      incidental full     0       0.952  0.996  0.958
+                                 rolling  80      0.048  0.105  0.139
+                                          160     0.022  0.082  0.290
+
+== rolling only, all post-last-mention checkpoints, pooled over domains ==
+Qwen2.5-1.5B-Instruct            critical   B=80  beta_logf=+0.784 (p=6.43e-05) n=2876 domains=1
+Qwen2.5-1.5B-Instruct            critical   B=160 beta_logf=+1.328 (p=3.1e-06) n=2876 domains=1
+Qwen2.5-1.5B-Instruct            incidental B=80  beta_logf=+0.641 (p=0.0201) n=2868 domains=1
+Qwen2.5-1.5B-Instruct            incidental B=160 beta_logf=+1.817 (p=3.69e-07) n=2868 domains=1
+
+== DiD: logf x rolling (rolling vs full at shared checkpoints), claim FE ==
+Qwen2.5-1.5B-Instruct    critical   B=80  logit DiD=+0.128 (p=0.754) | prob slopes full=+0.017 roll=+0.103 DiD=+0.086 (p=0.00274) | retention f1=0.14 f2=0.19 f4=0.34 | n=1618
+Qwen2.5-1.5B-Instruct    critical   B=160 logit DiD=+0.605 (p=0.155) | prob slopes full=+0.017 roll=+0.172 DiD=+0.155 (p=4.27e-07) | retention f1=0.14 f2=0.19 f4=0.48 | n=1618
+Qwen2.5-1.5B-Instruct    incidental B=80  logit DiD=+0.437 (p=0.385) | prob slopes full=+0.003 roll=+0.045 DiD=+0.042 (p=0.0922) | retention f1=0.05 f2=0.11 f4=0.15 | n=1590
+Qwen2.5-1.5B-Instruct    incidental B=160 logit DiD=+1.426 (p=0.0121) | prob slopes full=+0.003 roll=+0.133 DiD=+0.130 (p=1.64e-05) | retention f1=0.02 f2=0.08 f4=0.30 | n=1590

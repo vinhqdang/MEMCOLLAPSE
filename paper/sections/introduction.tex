@@ -1,7 +1,6 @@
 \section{Introduction}
 \label{sec:intro}
 
-% Story arc (draft prose; tighten after results are final).
 A project assistant sits in on sixteen weekly meetings.
 In week five, one engineer remarks that the nightly backup does not cover the audit-log database; nobody mentions it again.
 Meanwhile the migration timeline is restated every week.
@@ -19,11 +18,19 @@ We isolate it.
 \sys{} generates multi-session meeting dialogues from fixed claim banks in which each claim's content and paraphrases are fixed and counterbalanced across dialogues, and only its mention frequency $f\in\{1,2,4\}$ varies; the session of its last mention is drawn independently of $f$.
 Because the same claim appears at every frequency in different dialogues, and because a full-context reader is probed on the same questions, we can estimate the effect of frequency that is specific to iterative summarisation as a difference-in-differences.
 
+We find that repetition protects a claim, and that this protection is created by the summariser.
+With the full transcript, readers answer equally well whether a claim was said once or four times.
+After sixteen rounds of rolling summarisation at a 160-word budget, Qwen2.5-1.5B keeps 4--22\% of its full-context accuracy on critical claims that were voiced once, and 36--75\% on the same claims voiced four times; the gap appears in every domain, survives LLM-naturalised dialogues, and persists when a stronger model reads the weak model's notes.
+Truncation, which keeps the most recent text verbatim, shows no such gap.
+Losing a single-mention warning also changes decisions: the small model proceeds as planned past a forgotten warning six to seven times as often as with full context, while the larger one declines to decide at all.
+
+The fix this suggests is to stop letting the summariser decide what survives.
+\ledger{} extracts claims from each new session without showing the model its own notes, merges paraphrases in code, and, when space runs out, evicts by claim type rather than by how often a claim was repeated.
+At equal budget it raises single-mention critical accuracy over rolling summarisation by 6 to 54 points and is never worse than a strongly prompted summariser on these claims; prompting alone is enough only for the larger model with budget to spare.
+
 \paragraph{Contributions.}
 \begin{itemize}
-\item A controlled benchmark for claim survival in iterative memory, with four domains, decision-critical claim types (warnings, preconditions, dissent) and incidental controls, plus full-context, truncation and empty-memory baselines (\S\ref{sec:benchmark}).
-\item Evidence that rolling summarisation erases single-mention critical claims at a much higher rate than repeated ones, while full context and truncation are flat in frequency, across \todo{N} model--domain cells; the effect survives a clustered schedule that removes the first-mention confound (\S\ref{sec:findings}).
-\item \ledger{}, an extract-then-consolidate memory with tiered eviction, compared at equal budget against prompt-level, typed-compaction \citep{zerhoudi2026compaction} and delta-update \citep{zhang2026ace} baselines (\S\ref{sec:method}, \S\ref{sec:method-results}).
+\item \sys{}, a controlled benchmark for claim survival in iterative memory: four domains, decision-critical claim types (warnings, preconditions, dissent) with incidental controls, frequency manipulated with content held fixed, and full-context, truncation and empty-memory baselines (\S\ref{sec:benchmark}).
+\item A difference-in-differences estimate of frequency-driven erasure across four open models, with controls for first-mention timing, dialogue naturalness and the reader, and decision probes that tie erasure to wrong or missing actions (\S\ref{sec:analysis}, \S\ref{sec:findings}).
+\item \ledger{}, an extract-then-consolidate memory with tiered eviction, compared at equal budget with prompt-level, typed-compaction \citep{zerhoudi2026compaction} and delta-update \citep{zhang2026ace} baselines and ablated component by component (\S\ref{sec:method}, \S\ref{sec:method-results}).
 \end{itemize}
-
-\todo{One paragraph of headline numbers once all runs are in: retention at f=1 vs f=4; ledger gain at f=1; when the prompt fix suffices (7B, loose budget).}

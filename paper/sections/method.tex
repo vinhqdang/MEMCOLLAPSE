@@ -36,4 +36,4 @@ All strategies get the same hard word budget and the same reader.
 \item \textbf{ledger-prov}: as ledger-protected, rendering provenance tags \texttt{[TYPE; speaker; sessions]}, which cost budget.
 \end{itemize}
 The extraction output depends only on the session, not on budget or policy, so all itemised variants consolidate exactly the same extracted claims; differences between them are due to consolidation and eviction alone.
-\todo{Note asymmetry: itemised strategies are not told B; summary strategies are. Report format-compliance stats (bad lines, empty memories).}
+Summary strategies are told the budget and clipped to it if they exceed it; itemised strategies are not told the budget, which is enforced by eviction. Extraction is reliable: 2.6\% (Qwen-1.5B) and 0.9\% (Qwen-7B) of extracted lines fail to parse, and a ledger is empty in only two cases (Qwen-1.5B) and never for Qwen-7B.
