@@ -2,10 +2,10 @@
 \label{sec:discussion}
 
 \paragraph{Repetition as a vote.}
-A summariser that must compress, and has no stronger cue to importance, appears to treat repetition as evidence of importance.
-One plausible mechanism: each round the summariser sees its notes beside a session that restates the majority thread, so restated content wins the competition for space.
-Over sixteen rounds this would work like a majority vote inside one agent: content that is repeated accumulates, content voiced once is dropped the first time space is short and never comes back.
-This is the within-agent analogue of the tail loss seen in recursive training \citep{shumailov2024collapse} and of the homogenisation of collective knowledge \citep{peterson2025knowledge}, observed here at the level of individual claims and over a few rounds.
+A summariser that must compress, and has no stronger cue to importance, appears to treat repetition as evidence of importance, in the spirit of classic frequency-based extraction \citep{luhn1958automatic,nenkova2005impact}.
+We expected the bias to build up over rounds, like a majority vote held again at every session; the one-shot baseline shows instead that a single compression already drops single-mention claims as often as sixteen rounds do.
+Iteration matters in a different way: a claim dropped once is never seen again, because the next round sees only the notes and the new session, and further rewriting wears down even repeated claims.
+The result resembles the tail loss of recursive training \citep{shumailov2024collapse} and the homogenisation of collective knowledge \citep{peterson2025knowledge} in what is lost, but here the loss is front-loaded: the tail goes at the first compression.
 The claims that suffer most are those typically voiced once in real projects: a single engineer's warning, a legal precondition, a dissent that the group did not take up.
 
 \paragraph{An invisible failure.}

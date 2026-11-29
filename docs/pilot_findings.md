@@ -96,3 +96,12 @@ So the gradient lives in the memory, not the reader.
 - Qwen-1.5B (Heron): crit +0.086 (B=80, p=.003), +0.155 (B=160, p=4e-7); incid +0.042 (n.s.), +0.130 (p=2e-5).
 - Phi-3.5: full-context reader is itself frequency-sensitive (slope +0.12), so the DiD is <= 0 (crit -0.069 / -0.049).
   The rolling-only beta_logf in section 3 above is not a summarisation-specific effect for Phi.
+
+## One-shot baseline (empty memory + full transcript, once per checkpoint)
+
+Same rolling prompt and budget, Qwen2.5-1.5B and Qwen2.5-7B-nf4, four domains (`scripts/analyze_oneshot.py`, `results/oneshot/analysis.txt`).
+
+- One-shot already has a steeper frequency gradient than rolling: delta_crit B=160 +0.251 (1.5B) and +0.264 (7B) vs rolling +0.176 / +0.052.
+- f=1 critical accuracy is about the same (one-shot .146 / .138, rolling .168 / .181).
+- Rolling loses repeated claims instead: f=4 critical one-shot .668 / .720, rolling .540 / .337.
+- Conclusion: the bias enters at the first compression. Iteration does not amplify it; rewriting erodes the repeated claims too. The amplification hypothesis is rejected, and the paper now says so.

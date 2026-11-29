@@ -52,6 +52,14 @@ The stronger controls are the following three.
 \emph{Specification.} With dialogue fixed effects, a control for the frequencies of the other claims in the dialogue (which compete for the same budget), fixed effects for checkpoint and time since last mention, or clustering by Latin-square block, the pooled Qwen estimates in Table~\ref{tab:did} are unchanged to three decimals and no significance decision changes.
 \emph{Wording.} Repeated claims expose more paraphrases, but their maximum content-word overlap with the probe rises only from 0.76 to 0.80 on average from $f{=}1$ to $f{=}4$, while full-context accuracy is flat.
 
+\paragraph{One compression is enough.}
+Is the gradient built up over rounds, or present the first time the transcript is compressed?
+We give the same model the rolling prompt with an empty memory and the whole transcript up to each checkpoint, once, at the same budget.
+This one-shot summary already shows the gradient, and more steeply than rolling memory: $\delta_{\text{crit}}=+0.251$ for Qwen2.5-1.5B and $+0.264$ for Qwen2.5-7B at $B{=}160$ (both $p<10^{-90}$; rolling $+0.176$ and $+0.052$).
+Single-mention critical claims fare about the same in both (one-shot 15\% and 14\% correct; rolling 17\% and 18\%).
+What differs is the repeated claims: at $f{=}4$ one-shot keeps 67\% and 72\%, rolling 54\% and 34\%, and the gap grows with the number of rewrites for Qwen2.5-7B.
+So the frequency bias enters at compression, and iteration does not create it; rewriting the notes again and again then erodes the repeated claims as well, which flattens the slope without bringing back what was said once.
+
 \paragraph{Naturalised dialogues.}
 Templated lines could make repeated claims easy to spot.
 On the naturalised Heron and city dialogues (\S\ref{sec:benchmark}), full context stays flat on critical claims (slopes $\le+0.008$) and Qwen2.5-1.5B's rolling memory again rewards repetition ($\delta_{\text{crit}}=+0.140$ at $B{=}160$), somewhat less than on templated text (Heron $+0.22$ vs.\ $+0.27$; city $+0.06$ vs.\ $+0.10$).
