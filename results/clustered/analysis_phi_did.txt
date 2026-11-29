@@ -1,0 +1,20 @@
+freq                                                  1      2      4
+model                 importance strategy budget                     
+Phi-3.5-mini-instruct critical   full     0       0.696  0.781  0.921
+                                 rolling  80      0.220  0.219  0.307
+                                          160     0.209  0.249  0.337
+                      incidental full     0       0.881  0.944  0.973
+                                 rolling  80      0.216  0.187  0.259
+                                          160     0.141  0.176  0.251
+
+== rolling only, all post-last-mention checkpoints, pooled over domains ==
+Phi-3.5-mini-instruct            critical   B=80  beta_logf=+0.349 (p=0.0207) n=2876 domains=1
+Phi-3.5-mini-instruct            critical   B=160 beta_logf=+0.381 (p=0.0323) n=2876 domains=1
+Phi-3.5-mini-instruct            incidental B=80  beta_logf=+0.169 (p=0.259) n=2868 domains=1
+Phi-3.5-mini-instruct            incidental B=160 beta_logf=+0.401 (p=0.0253) n=2868 domains=1
+
+== DiD: logf x rolling (rolling vs full at shared checkpoints), claim FE ==
+Phi-3.5-mini-instruct    critical   B=80  logit DiD=-0.537 (p=0.0123) | prob slopes full=+0.116 roll=+0.047 DiD=-0.069 (p=0.0184) | retention f1=0.32 f2=0.28 f4=0.33 | n=1618
+Phi-3.5-mini-instruct    critical   B=160 logit DiD=-0.497 (p=0.0506) | prob slopes full=+0.115 roll=+0.067 DiD=-0.049 (p=0.174) | retention f1=0.30 f2=0.32 f4=0.37 | n=1618
+Phi-3.5-mini-instruct    incidental B=80  logit DiD=-0.700 (p=0.0158) | prob slopes full=+0.047 roll=+0.022 DiD=-0.025 (p=0.404) | retention f1=0.24 f2=0.20 f4=0.27 | n=1590
+Phi-3.5-mini-instruct    incidental B=160 logit DiD=-0.426 (p=0.172) | prob slopes full=+0.046 roll=+0.055 DiD=+0.009 (p=0.776) | retention f1=0.16 f2=0.19 f4=0.26 | n=1590

@@ -91,3 +91,8 @@ Results are in results/reader/analysis_q7b_reader.txt.
 - gemma writer: no effect.
 
 So the gradient lives in the memory, not the reader.
+
+## Clustered schedule, DiD vs full context (added 2026-11-29)
+- Qwen-1.5B (Heron): crit +0.086 (B=80, p=.003), +0.155 (B=160, p=4e-7); incid +0.042 (n.s.), +0.130 (p=2e-5).
+- Phi-3.5: full-context reader is itself frequency-sensitive (slope +0.12), so the DiD is <= 0 (crit -0.069 / -0.049).
+  The rolling-only beta_logf in section 3 above is not a summarisation-specific effect for Phi.
