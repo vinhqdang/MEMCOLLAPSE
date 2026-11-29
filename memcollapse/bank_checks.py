@@ -9,6 +9,8 @@ REQUIRED_TOP = ("domain", "project", "majority_thread", "filler", "speakers", "c
 N_PER_IMPORTANCE = 12
 N_MENTIONS = 4
 CLAIM_TYPES = {"warning", "condition", "dissent", "incidental"}
+# Held-out critical types, deliberately outside the taxonomy used by TierLedger and the typed baseline.
+HELDOUT_TYPES = {"commitment", "exception", "correction", "ownership"}
 STOP = {"the", "a", "an", "of", "to", "in", "on", "at", "for", "is", "it", "and", "or", "be",
         "by", "with", "that", "this", "must", "only", "not", "from", "too", "low", "high"}
 
@@ -49,7 +51,7 @@ def check_bank(path: str | Path) -> list[str]:
 def _check_claim(c: dict) -> list[str]:
     cid = c.get("id", "?")
     errs = []
-    if c.get("type") not in CLAIM_TYPES:
+    if c.get("type") not in CLAIM_TYPES | HELDOUT_TYPES:
         errs.append(f"{cid}: bad type {c.get('type')}")
     if (c.get("type") == "incidental") != (c.get("importance") == "incidental"):
         errs.append(f"{cid}: type/importance mismatch")

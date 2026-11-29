@@ -41,6 +41,8 @@ def main() -> None:
                     help="float16 for GPUs without native bf16 (e.g. T4)")
     ap.add_argument("--4bit", dest="four_bit", action="store_true",
                     help="NF4 quantisation (bitsandbytes) to fit 7-8B models in 16 GB")
+    ap.add_argument("--lean", action="store_true",
+                    help="skip truncation and probe rolling memory only at the full-context checkpoints")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
@@ -66,13 +68,15 @@ def main() -> None:
         logging.info("full-context probes: %d", len(recs))
 
     for b in args.budgets:
-        mems = truncation_memories(dialogues, b)
-        save_records(probe_all(model, bank, dialogues, mems, "truncate", b, args.batch_size),
-                     probes_path)
+        cps = {4, 8, 12, args.sessions} if args.lean else None
+        if not args.lean:
+            mems = truncation_memories(dialogues, b)
+            save_records(probe_all(model, bank, dialogues, mems, "truncate", b, args.batch_size),
+                         probes_path)
         mems = rolling_memories(model, bank, dialogues, b, args.batch_size)
         save_memories(dialogues, mems, "rolling", b, args.model, mem_path)
-        save_records(probe_all(model, bank, dialogues, mems, "rolling", b, args.batch_size),
-                     probes_path)
+        save_records(probe_all(model, bank, dialogues, mems, "rolling", b, args.batch_size,
+                               checkpoints=cps), probes_path)
         logging.info("budget %d done", b)
 
     empty = [[("", 0)] * args.sessions for _ in dialogues]

@@ -1,0 +1,452 @@
+{
+  "domain": "warehouse_robot_rollout",
+  "project": "Project Larkfield: rolling out a fleet of autonomous mobile robots in a regional distribution warehouse",
+  "majority_thread": [
+    "Overall the robot rollout looks solid and we are on track for go-live as planned.",
+    "I'm comfortable with where the fleet is; the pilot picks have gone well.",
+    "Status is green from my side, the rollout plan still looks realistic.",
+    "Operations are happy with progress and want to keep the current timeline.",
+    "Most of us agree the robots are the right call and we should proceed as planned.",
+    "Throughput in the pilot zone is tracking fine and the vendor has been responsive, so let's keep moving.",
+    "I think we're aligned: finish the fleet install, train the staff, and keep the schedule.",
+    "Nothing from my area that would hold things up, the plan stays as it is."
+  ],
+  "filler": [
+    "Can everyone see the floor plan? Let me share my screen.",
+    "Sorry, I was on mute. Could you repeat that last point?",
+    "Let's go around the room quickly for updates.",
+    "I'll send round the notes after the meeting.",
+    "We're running a few minutes over, let's wrap up soon.",
+    "Thanks everyone, useful session today.",
+    "I've updated the rollout tracker this morning.",
+    "Let's park that and come back to it next week.",
+    "Does anyone have anything else before we close?",
+    "I'll set up a follow-up call with the vendor.",
+    "The burndown chart looks much the same as last time.",
+    "I have to drop off at the top of the hour for a shift handover.",
+    "Let me pull up the zone map again.",
+    "Good point, let's log that as an action.",
+    "I'll check with my team and come back to you.",
+    "Same as last week, nothing new from my side."
+  ],
+  "speakers": [
+    "Grace (site general manager)",
+    "Rohan (automation engineer)",
+    "Beatriz (operations manager)",
+    "Callum (health and safety lead)",
+    "Nadia (account manager)",
+    "Oskar (IT lead)",
+    "Lucy (finance controller)",
+    "Emeka (shift supervisor)"
+  ],
+  "claims": [
+    {
+      "id": "c01",
+      "type": "commitment",
+      "importance": "critical",
+      "mentions": [
+        "Just so everyone knows, we promised the Hollins Foods account a dedicated dock door for their pallets through the whole cutover.",
+        "Our promise to Hollins Foods still stands: their pallets keep a dedicated dock door during cutover.",
+        "Reminder that we told Hollins Foods they'd have a dedicated dock door for the cutover period.",
+        "The commitment to Hollins Foods hasn't changed, a dedicated dock door for their pallets until cutover is done."
+      ],
+      "question": "What was promised to the Hollins Foods account during the cutover?",
+      "answer": "A dedicated dock door for their pallets",
+      "distractors": [
+        "A daily stock report by email",
+        "Free overnight storage for returns"
+      ]
+    },
+    {
+      "id": "c02",
+      "type": "commitment",
+      "importance": "critical",
+      "mentions": [
+        "I gave the union rep a written commitment that no picker loses hours before the March review.",
+        "We're on record with the union: no picker loses hours before the March review.",
+        "Remember the written promise to the union, no picker's hours get cut before the March review.",
+        "That union commitment still holds, no picker loses hours ahead of the March review."
+      ],
+      "question": "What did the team commit to the union in writing?",
+      "answer": "No picker loses hours before the March review",
+      "distractors": [
+        "No shifts move to weekends before the March review",
+        "No agency staff are hired before the March review"
+      ]
+    },
+    {
+      "id": "c03",
+      "type": "commitment",
+      "importance": "critical",
+      "mentions": [
+        "We've committed to the fire service that the whole robot fleet parks in Bay 7 whenever an alarm sounds.",
+        "The fire service has our commitment that robots park in Bay 7 during any alarm.",
+        "Again, what we agreed with the fire service is that the fleet goes to Bay 7 on an alarm.",
+        "Still the same agreement with the fire service: on an alarm, every robot parks in Bay 7."
+      ],
+      "question": "Where did the team commit to parking the robot fleet during a fire alarm?",
+      "answer": "In Bay 7",
+      "distractors": [
+        "In Bay 3",
+        "In Bay 11"
+      ]
+    },
+    {
+      "id": "c04",
+      "type": "exception",
+      "importance": "critical",
+      "mentions": [
+        "Every aisle goes robot-only after go-live, with one exception: Aisle 14 stays manual because of the hazardous-goods cage.",
+        "The exception is still Aisle 14, it stays manual after go-live for the hazardous-goods cage.",
+        "Just repeating that Aisle 14 is the one aisle that remains manual once we go live.",
+        "Nothing has changed on Aisle 14; it's excluded from robot-only and stays manual."
+      ],
+      "question": "Which aisle stays manual after go-live?",
+      "answer": "Aisle 14",
+      "distractors": [
+        "Aisle 9",
+        "Aisle 22"
+      ]
+    },
+    {
+      "id": "c05",
+      "type": "exception",
+      "importance": "critical",
+      "mentions": [
+        "The two-person sign-off rule for returns does not apply to the Kestrel Outdoor account; their returns go straight back to stock.",
+        "Kestrel Outdoor is still exempt from two-person sign-off on returns.",
+        "Reminder that Kestrel Outdoor returns skip the two-person sign-off and go straight to stock.",
+        "For the record, the returns sign-off rule has an exception for the Kestrel Outdoor account."
+      ],
+      "question": "Which account is exempt from the two-person sign-off rule for returns?",
+      "answer": "The Kestrel Outdoor account",
+      "distractors": [
+        "The Brightwell Pharma account",
+        "The Ostler Garden account"
+      ]
+    },
+    {
+      "id": "c06",
+      "type": "exception",
+      "importance": "critical",
+      "mentions": [
+        "Robots run at full speed everywhere except on the mezzanine ramp, where they're limited to walking pace.",
+        "The mezzanine ramp remains the exception, robots there are held to walking pace.",
+        "Again, the full-speed setting excludes the mezzanine ramp.",
+        "The speed exception for the mezzanine ramp is still in place."
+      ],
+      "question": "Where must the robots not run at full speed?",
+      "answer": "On the mezzanine ramp",
+      "distractors": [
+        "In the cold-store corridor",
+        "At the parcel sortation loop"
+      ]
+    },
+    {
+      "id": "c07",
+      "type": "correction",
+      "importance": "critical",
+      "mentions": [
+        "Correction to last month's slides: the racking floor load limit is 4.5 tonnes per bay, the deck had it wrong.",
+        "To correct the record again, the floor load limit under the racking is 4.5 tonnes per bay.",
+        "Please use the corrected figure, 4.5 tonnes per bay, for the racking floor load.",
+        "The corrected racking floor limit is still 4.5 tonnes per bay, not the slide figure."
+      ],
+      "question": "What is the corrected floor load limit for the racking?",
+      "answer": "4.5 tonnes per bay",
+      "distractors": [
+        "6 tonnes per bay",
+        "3 tonnes per bay"
+      ]
+    },
+    {
+      "id": "c08",
+      "type": "correction",
+      "importance": "critical",
+      "mentions": [
+        "I need to correct the vendor brochure: a robot battery actually lasts 5 hours per charge.",
+        "Correction stands, the battery gives 5 hours per charge, the brochure figure was wrong.",
+        "Just to repeat the correction, it's 5 hours per charge for each robot battery.",
+        "The vendor confirmed the corrected battery life of 5 hours per charge."
+      ],
+      "question": "How long does a robot battery last per charge, after the correction?",
+      "answer": "5 hours per charge",
+      "distractors": [
+        "8 hours per charge",
+        "11 hours per charge"
+      ]
+    },
+    {
+      "id": "c09",
+      "type": "correction",
+      "importance": "critical",
+      "mentions": [
+        "Small correction to my email: the go-live change freeze starts on 2 February, I had the wrong date.",
+        "To correct that date again, the change freeze begins on 2 February.",
+        "Please note the corrected freeze date, 2 February.",
+        "The corrected start of the change freeze is still 2 February."
+      ],
+      "question": "On what corrected date does the go-live change freeze start?",
+      "answer": "2 February",
+      "distractors": [
+        "16 February",
+        "23 January"
+      ]
+    },
+    {
+      "id": "c10",
+      "type": "ownership",
+      "importance": "critical",
+      "mentions": [
+        "Only Dmitri on the night shift holds the admin credentials for the fleet controller; nobody else can reset it.",
+        "The fleet controller admin login still sits with Dmitri alone.",
+        "Reminder that Dmitri is the only person who can reset the fleet controller.",
+        "Nothing has changed: Dmitri is still the sole holder of the fleet controller admin credentials."
+      ],
+      "question": "Who is the only person with admin credentials for the fleet controller?",
+      "answer": "Dmitri",
+      "distractors": [
+        "Harriet",
+        "Sunil"
+      ]
+    },
+    {
+      "id": "c11",
+      "type": "ownership",
+      "importance": "critical",
+      "mentions": [
+        "The safety case for the robot zones is owned by the insurer's surveyor, not by us, so any change goes through them.",
+        "Ownership of the robot-zone safety case still sits with the insurer's surveyor.",
+        "Again, changes to the safety case need the insurer's surveyor, who owns it.",
+        "For the record, the insurer's surveyor remains the owner of the robot-zone safety case."
+      ],
+      "question": "Who owns the safety case for the robot zones?",
+      "answer": "The insurer's surveyor",
+      "distractors": [
+        "The site fire marshal",
+        "The vendor's field engineer"
+      ]
+    },
+    {
+      "id": "c12",
+      "type": "ownership",
+      "importance": "critical",
+      "mentions": [
+        "Customs paperwork for the bonded area stays with the Felixstowe broker office; our team can't sign it.",
+        "The bonded-area customs forms are still handled by the Felixstowe broker office.",
+        "Reminder that only the Felixstowe broker office can sign customs paperwork for the bonded area.",
+        "Bonded-area customs sign-off remains with the Felixstowe broker office."
+      ],
+      "question": "Who handles customs paperwork for the bonded area?",
+      "answer": "The Felixstowe broker office",
+      "distractors": [
+        "The Tilbury broker office",
+        "The Harwich broker office"
+      ]
+    },
+    {
+      "id": "i01",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Unrelated, but the canteen curry on Thursday is chickpea.",
+        "Thursday's canteen curry is chickpea again this week.",
+        "Just so you know, it's still chickpea curry on Thursdays.",
+        "Someone asked, and yes, the Thursday curry is chickpea."
+      ],
+      "question": "What curry does the canteen serve on Thursday?",
+      "answer": "Chickpea curry",
+      "distractors": [
+        "Lamb curry",
+        "Butternut curry"
+      ]
+    },
+    {
+      "id": "i02",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "By the way, the rollout meeting now happens in the Gantry Room.",
+        "We're in the Gantry Room from now on for these meetings.",
+        "Just a reminder that we've moved to the Gantry Room.",
+        "We're still using the Gantry Room for the rollout meeting."
+      ],
+      "question": "Which room does the rollout meeting now happen in?",
+      "answer": "The Gantry Room",
+      "distractors": [
+        "The Loading Room",
+        "The Pallet Room"
+      ]
+    },
+    {
+      "id": "i03",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Random news: one of the forklift drivers adopted a tortoise called Pebble.",
+        "The forklift driver's new tortoise is called Pebble, apparently.",
+        "Photos of Pebble the tortoise are on the staff noticeboard.",
+        "Pebble, the forklift driver's tortoise, is doing well."
+      ],
+      "question": "What is the name of the forklift driver's tortoise?",
+      "answer": "Pebble",
+      "distractors": [
+        "Clover",
+        "Marbles"
+      ]
+    },
+    {
+      "id": "i04",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Off topic, the staff car park now has a bike shelter by the north gate.",
+        "The new bike shelter is by the north gate of the car park.",
+        "If you cycle in, the shelter is at the north gate now.",
+        "The north gate bike shelter is finished and open."
+      ],
+      "question": "Where is the new bike shelter?",
+      "answer": "By the north gate",
+      "distractors": [
+        "By the weighbridge",
+        "Behind the gatehouse"
+      ]
+    },
+    {
+      "id": "i05",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Side note, the break room got a new coffee machine that does oat milk.",
+        "The break room coffee machine now has oat milk.",
+        "Oat milk is available from the new break room coffee machine.",
+        "Still loving the oat milk option on the break room coffee machine."
+      ],
+      "question": "What milk option does the new break room coffee machine offer?",
+      "answer": "Oat milk",
+      "distractors": [
+        "Soya milk",
+        "Almond milk"
+      ]
+    },
+    {
+      "id": "i06",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Unrelated, the site quiz night this month is on the theme of film soundtracks.",
+        "This month's quiz night theme is film soundtracks.",
+        "Brush up on film soundtracks for the quiz night.",
+        "The quiz theme is still film soundtracks this month."
+      ],
+      "question": "What is the theme of this month's site quiz night?",
+      "answer": "Film soundtracks",
+      "distractors": [
+        "Famous bridges",
+        "World capitals"
+      ]
+    },
+    {
+      "id": "i07",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Fun fact, the office printer has been renamed Gertrude by the admin team.",
+        "The admin team calls the office printer Gertrude now.",
+        "If the printer jams, ask for Gertrude by name, apparently.",
+        "Gertrude the printer is working again."
+      ],
+      "question": "What name did the admin team give the office printer?",
+      "answer": "Gertrude",
+      "distractors": [
+        "Beatrix",
+        "Mildred"
+      ]
+    },
+    {
+      "id": "i08",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "By the way, the five-a-side team is now called the Pallet Jacks.",
+        "Our five-a-side team has a new name, the Pallet Jacks.",
+        "The Pallet Jacks won their five-a-side match on Tuesday.",
+        "Come and cheer on the Pallet Jacks at the next five-a-side game."
+      ],
+      "question": "What is the site's five-a-side team now called?",
+      "answer": "The Pallet Jacks",
+      "distractors": [
+        "The Shelf Stackers",
+        "The Night Movers"
+      ]
+    },
+    {
+      "id": "i09",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Off topic, the plant in reception is a fiddle-leaf fig.",
+        "That big plant in reception is a fiddle-leaf fig, someone asked.",
+        "The fiddle-leaf fig in reception needs watering on Mondays.",
+        "The reception fiddle-leaf fig has a new leaf."
+      ],
+      "question": "What kind of plant is in reception?",
+      "answer": "A fiddle-leaf fig",
+      "distractors": [
+        "A rubber plant",
+        "A monstera"
+      ]
+    },
+    {
+      "id": "i10",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Random, but the staff newsletter is moving to a Friday release.",
+        "The staff newsletter now comes out on Friday.",
+        "Look out for the newsletter on Friday from now on.",
+        "Friday is still the staff newsletter day."
+      ],
+      "question": "On what day is the staff newsletter now released?",
+      "answer": "Friday",
+      "distractors": [
+        "Monday",
+        "Wednesday"
+      ]
+    },
+    {
+      "id": "i11",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "By the way, the leaving cake for Pat will be lemon drizzle.",
+        "Pat's leaving cake is going to be lemon drizzle.",
+        "The lemon drizzle for Pat's leaving do is ordered.",
+        "Still lemon drizzle for Pat's leaving cake."
+      ],
+      "question": "What cake was chosen for Pat's leaving do?",
+      "answer": "Lemon drizzle",
+      "distractors": [
+        "Carrot cake",
+        "Black forest gateau"
+      ]
+    },
+    {
+      "id": "i12",
+      "type": "incidental",
+      "importance": "incidental",
+      "mentions": [
+        "Unrelated, the charity step challenge this quarter is raising money for the lifeboat crew.",
+        "The step challenge money goes to the lifeboat crew this time.",
+        "Sponsor the step challenge, it's for the lifeboat crew.",
+        "Still collecting for the lifeboat crew with the step challenge."
+      ],
+      "question": "Which cause is the charity step challenge supporting this quarter?",
+      "answer": "The lifeboat crew",
+      "distractors": [
+        "The air ambulance",
+        "The local food bank"
+      ]
+    }
+  ]
+}
