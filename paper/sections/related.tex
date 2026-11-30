@@ -10,11 +10,11 @@ Closest to us, \citet{zerhoudi2026compaction} show that agent rules of different
 \paragraph{Which content survives compression.}
 That frequency drives what a summary keeps is the oldest idea in summarisation \citep{luhn1958automatic,nenkova2005impact}, and update summarisation studies what to add as new documents arrive \citep{dang2008overview}; meeting summarisation benchmarks evaluate single-pass summaries of whole meetings \citep{carletta2005ami,zhong-etal-2021-qmsum}. Our question is how this bias behaves when a model compresses its own output round after round; we find that it is already complete after one compression.
 Once-mentioned safety facts rarely survive KV-cache compression \citep{zhu2026allergy}; single-pass summaries drop once-raised concerns \citep{tamme2027voice}, under-represent minority perspectives \citep{zhang-etal-2024-fair,zhu2025deliberation,huang-etal-2024-bias,shandilya2018fairness}, strip caveats and scope conditions \citep{peters2025generalization,lee2026summaries}, and favour majority beliefs \citep{aghaebe2026belief}.
-These studies are single-step or observational; we vary frequency causally and follow a claim across rounds.
+These studies are observational; we vary frequency with content held fixed, so that its effect can be estimated causally, and compare a single compression with sixteen.
 
 \paragraph{Collapse and transmission.}
 Recursive training loses distribution tails \citep{shumailov2024collapse}; access to AI may narrow collective knowledge \citep{peterson2025knowledge}; outputs homogenise across and within models \citep{wu2025monoculture,wright-etal-2026-whose}; and transmission chains of LLMs converge to attractors and favour some content types \citep{perez2025telephone,acerbi2023transmission}.
-Iterative memory is a transmission chain inside a single agent; we measure its effect on individual claims.
+Iterative memory is a transmission chain inside a single agent; we measure its effect on individual claims and find that, unlike a chain that drifts step by step, it loses its rare content at the first step.
 
 \paragraph{Mitigations.}
 Type-aware compaction \citep{zerhoudi2026compaction}, delta updates \citep{zhang2026ace}, structured knowledge objects \citep{zahn2026facts}, disagreement-aware synthesis \citep{mishra-etal-2026-beyond} and selective evidence retrieval \citep{min-song-2026-dont,jung2026cdic} are the closest designs; we re-implement the first two as baselines.

@@ -18,7 +18,7 @@ ledger-protected & .18 & .42 & .44 & .71 \\
 full context     & .96 & .96 & .94 & .94 \\
 \bottomrule
 \end{tabular}
-\caption{Accuracy on single-mention critical claims after their last mention, at the checkpoints where full context was also probed. Qwen-7B is evaluated on Heron, city and science. 95\% dialogue-clustered bootstrap CIs are within $\pm$0.045 for Qwen-1.5B ($n{=}1092$ per cell) and $\pm$0.065 for Qwen-7B ($n{=}819$).}
+\caption{Accuracy on single-mention critical claims after their last mention, at the checkpoints where full context was also probed. Qwen-7B is evaluated on Heron, city and science (product was omitted to save compute). 95\% dialogue-clustered bootstrap CIs are within $\pm$0.045 for Qwen-1.5B ($n{=}1092$ per cell) and $\pm$0.065 for Qwen-7B ($n{=}819$).}
 \label{tab:f1}
 \end{table}
 
@@ -28,7 +28,7 @@ Table~\ref{tab:f1} reads off the target cell. Against rolling on the same cells,
 \paragraph{When the prompt fix is enough.}
 Directly against rolling-imp, \ledger{} gains on single-mention critical claims at Qwen-1.5B ($+0.05$ at $B{=}80$, $+0.28$ at $B{=}160$) and at Qwen-7B with $B{=}80$ ($+0.22$); at Qwen-7B with $B{=}160$ the two are tied ($+0.02$, n.s.).
 A capable summariser with room to spare follows the instruction to keep warnings; a weak summariser, or a tight budget, does not.
-\ledger{} matches or exceeds rolling-imp in all four model--budget settings.
+\ledger{} is never significantly worse than rolling-imp in the four model--budget settings, and ahead in the other three.
 
 \paragraph{Held-out claim types.}
 Because \ledger{}'s labels and the typed headings match the benchmark's critical types, a gain could come from that match.

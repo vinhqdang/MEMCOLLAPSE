@@ -10,7 +10,7 @@ What they have lost is the one claim that should change a go-live decision.
 
 Long-running agents increasingly rely on exactly this kind of memory: a bounded text that a model rewrites after every interaction \citep{wang2023recursively,packer2023memgpt,chhikara2025mem0,xu2025amem}.
 That repeated rewriting loses information is by now well documented, under the names context collapse \citep{zhang2026ace}, the compaction cliff \citep{zerhoudi2026compaction} and goal drift \citep{zahn2026facts}.
-What is not known is \emph{which} information is lost and \emph{why}.
+What is not known is \emph{which} information is lost, \emph{why}, and whether the loss comes from rewriting again and again or from compressing at all.
 Observational evidence suggests that frequency matters: concerns raised once are the ones single-pass summaries drop \citep{tamme2027voice}, and summarisers behave like a majority vote \citep{tian2026rgmem}.
 But in natural data a claim's frequency is confounded with its content, its speaker, its recency and its position, so these observations cannot say whether repetition itself protects a claim.
 
@@ -21,16 +21,16 @@ We find that repetition protects a claim, and that this protection is created by
 With the full transcript, readers answer equally well whether a claim was said once or four times.
 After sixteen rounds of rolling summarisation at a 160-word budget, Qwen2.5-1.5B keeps under a quarter of its full-context accuracy on critical claims that were voiced once, and up to three quarters on the same claims voiced four times; the gap appears in every domain, survives naturalised dialogues, and persists when a stronger model reads the weak model's notes.
 Iteration is not what creates the gap: summarising the whole transcript once, with the same prompt and budget, loses single-mention claims just as often, and rewriting over many rounds adds a further loss of the repeated claims rather than a recovery of the rare ones.
-The effect is weaker in Qwen2.5-7B and 14B, which keep more critical claims overall but still lose most single-mention ones, and largely absent in Gemma, which ranks claims by type, suggesting that frequency is the fallback cue when the summariser has no stronger one.
+The effect is weaker in Qwen2.5-7B and 14B, which keep more critical claims overall but still lose most single-mention ones, and in Gemma appears only at the tighter budget, while Gemma keeps critical claims far more often than incidental ones at both, suggesting that frequency is the fallback cue when the summariser has no stronger one.
 Losing a single-mention warning also changes decisions: Qwen2.5-1.5B proceeds as planned past a forgotten warning in 15\% of cases against 2\% with full context, while Qwen2.5-7B mostly answers that its notes are silent.
 
 This suggests removing the retention decision from the summariser.
 \ledger{} extracts claims from each new session without showing the model its own notes, merges paraphrases in code, and, when space runs out, evicts by claim type rather than by how often a claim was repeated.
-At equal budget it raises single-mention critical accuracy over rolling summarisation in every setting we test and matches or exceeds a summariser prompted to keep warnings (rolling-imp); prompting alone is enough only for Qwen2.5-7B with budget to spare.
+At equal budget it raises single-mention critical accuracy over rolling summarisation in every setting we test and is never significantly worse than a summariser prompted to keep warnings (rolling-imp); prompting alone closes the gap only for Qwen2.5-7B with budget to spare.
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \sys{}, a controlled benchmark for claim survival in iterative memory: four domains, decision-critical claim types (warnings, preconditions, dissent) with incidental controls, frequency manipulated with content held fixed, and full-context, truncation and empty-memory baselines (\S\ref{sec:benchmark}).
-\item A difference-in-differences estimate of frequency-driven erasure across four open models, with controls for first-mention timing, dialogue naturalness and the reader, and decision probes that tie erasure to wrong or missing actions (\S\ref{sec:analysis}, \S\ref{sec:findings}).
+\item \sys{}, a controlled benchmark for claim survival in bounded agent memory: four domains, decision-critical claim types (warnings, preconditions, dissent) with incidental controls, frequency manipulated with content held fixed, and full-context, truncation and empty-memory baselines (\S\ref{sec:benchmark}).
+\item A difference-in-differences estimate of frequency-driven erasure across five open models up to 14B parameters, with a one-shot baseline that separates compression from iteration, with controls for first-mention timing, dialogue naturalness and the reader, and decision probes that tie erasure to wrong or missing actions (\S\ref{sec:analysis}, \S\ref{sec:findings}).
 \item \ledger{}, an extract-then-consolidate memory with tiered eviction, compared at equal budget with prompt-level, typed-compaction (rewriting under fixed type headings; \citealp{zerhoudi2026compaction}) and delta-update (appending notes from each session; \citealp{zhang2026ace}) baselines and ablated component by component (\S\ref{sec:method}, \S\ref{sec:method-results}).
 \end{itemize}

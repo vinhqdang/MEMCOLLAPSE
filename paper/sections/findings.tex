@@ -56,7 +56,7 @@ The stronger controls are the following three.
 
 \paragraph{One compression is enough.}
 Is the gradient built up over rounds, or present the first time the transcript is compressed?
-We give the same model the rolling prompt with an empty memory and the whole transcript up to each checkpoint, once, at the same budget.
+On all four domains, we give the same model the rolling prompt with an empty memory and the whole transcript up to each checkpoint ($t\in\{4,8,12,16\}$), once, at the same budget; these tests lie outside the family of Table~\ref{tab:did}.
 This one-shot summary already shows the gradient, and more steeply than rolling memory: $\delta_{\text{crit}}=+0.251$ for Qwen2.5-1.5B and $+0.264$ for Qwen2.5-7B at $B{=}160$ (both $p<10^{-90}$; rolling $+0.176$ and $+0.052$).
 Single-mention critical claims fare about the same in both (one-shot 15\% and 14\% correct; rolling 17\% and 18\%).
 What differs is the repeated claims: at $f{=}4$ one-shot keeps 67\% and 72\%, rolling 54\% and 34\%, and the gap grows with the number of rewrites for Qwen2.5-7B.
