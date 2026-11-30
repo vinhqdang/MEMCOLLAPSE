@@ -21,7 +21,7 @@ We find that repetition protects a claim, and that this protection is created by
 With the full transcript, readers answer equally well whether a claim was said once or four times.
 After sixteen rounds of rolling summarisation at a 160-word budget, Qwen2.5-1.5B keeps under a quarter of its full-context accuracy on critical claims that were voiced once, and up to three quarters on the same claims voiced four times; the gap appears in every domain, survives naturalised dialogues, and persists when a stronger model reads the weak model's notes.
 Iteration is not what creates the gap: summarising the whole transcript once, with the same prompt and budget, loses single-mention claims just as often, and rewriting over many rounds adds a further loss of the repeated claims rather than a recovery of the rare ones.
-The effect is weaker in Qwen2.5-7B and largely absent in Gemma, which ranks claims by type, suggesting that frequency is the fallback cue when the summariser has no stronger one.
+The effect is weaker in Qwen2.5-7B and 14B, which keep more critical claims overall but still lose most single-mention ones, and largely absent in Gemma, which ranks claims by type, suggesting that frequency is the fallback cue when the summariser has no stronger one.
 Losing a single-mention warning also changes decisions: Qwen2.5-1.5B proceeds as planned past a forgotten warning in 15\% of cases against 2\% with full context, while Qwen2.5-7B mostly answers that its notes are silent.
 
 This suggests removing the retention decision from the summariser.

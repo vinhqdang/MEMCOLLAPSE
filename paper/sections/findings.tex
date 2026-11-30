@@ -17,6 +17,7 @@ Writer & Condition & $B{=}80$ & $B{=}160$ & $B{=}80$ & $B{=}160$ \\
 \midrule
 Qwen-1.5B & 4 domains   & \textbf{.047} & \textbf{.176} & \textbf{.041} & \textbf{.161} \\
 Qwen-7B   & 4 domains   & $-$.013 & \textbf{.052} & \textbf{$-$.027} & \textbf{.034} \\
+Qwen-14B  & 2 domains   & .017 & \textbf{.062} & $-$.034 & \textbf{.057} \\
 Gemma-E4B & 4 domains   & \textbf{.075} & .020 & $-$.001 & .003 \\
 Phi-3.5   & 4 domains   & \textbf{$-$.043} & $-$.016 & $-$.019 & \textbf{.057} \\
 \midrule
@@ -28,7 +29,7 @@ Qwen-1.5B & decisions   & $-$.017 & \textbf{.079} & -- & -- \\
 Qwen-7B   & decisions   & $-$.004 & \textbf{.052} & -- & -- \\
 \bottomrule
 \end{tabular}
-\caption{Summarisation-specific frequency effect $\delta$ (Eq.~\ref{eq:did}): extra accuracy per doubling of $f$ under rolling memory relative to full context. Bold: $q<.05$ after Benjamini--Hochberg correction over all 32 tests in the table; a negative value means memory flattens the frequency slope of the full-context reader. Clustered and 7B-reader rows: Heron; naturalised: Heron and city.}
+\caption{Summarisation-specific frequency effect $\delta$ (Eq.~\ref{eq:did}): extra accuracy per doubling of $f$ under rolling memory relative to full context. Bold: $q<.05$ after Benjamini--Hochberg correction over all 36 tests in the table; a negative value means memory flattens the frequency slope of the full-context reader. Clustered and 7B-reader rows: Heron; naturalised and Qwen-14B: Heron and city.}
 \label{tab:did}
 \end{table}
 
@@ -40,7 +41,8 @@ A critical claim voiced once keeps 7--22\% of its full-context accuracy; voiced 
 At $B{=}80$ the gradient is compressed because the small model erases nearly everything; at $B{=}160$ there is room to keep something, and the summariser keeps what was repeated.
 
 \paragraph{Model differences.}
-Qwen2.5-7B shows the same pattern more weakly ($\delta_{\text{crit}}=+0.052$ at $B{=}160$).
+Qwen2.5-7B shows the same pattern more weakly ($\delta_{\text{crit}}=+0.052$ at $B{=}160$), and so does Qwen2.5-14B on Heron and city ($+0.062$, $p=.005$; Heron $+0.12$, city $+0.00$).
+Scale raises the floor more than it removes the slope: the 14B summariser keeps 44\% of single-mention critical claims at $B{=}160$, against 17--18\% for the smaller Qwen models, but still loses more than half of what a full-context reader answers (96\%), and at $B{=}80$ it keeps 21\%.
 Gemma-4-E4B keeps critical claims far more often than incidental ones and shows a frequency effect on them only at $B{=}80$; on product at $B{=}160$ it fails differently, writing notes for the newest meeting only and keeping ${\sim}6\%$ of claims at every frequency.
 Phi-3.5-mini erases most claims regardless of frequency, and its full-context reader is itself frequency-sensitive (slope $+0.07$), so its $\delta$ is near zero or negative.
 Frequency bias thus appears when the summariser has no stronger cue to importance, and is strongest when a small model must compress hard.

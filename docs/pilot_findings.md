@@ -132,3 +132,8 @@ Same rolling prompt and budget, Qwen2.5-1.5B and Qwen2.5-7B-nf4, four domains (`
 - Rolling: delta_crit -0.064 (B=80, p=.004), +0.061 (B=160, n.s.); full-context reader slope +0.056.
 - f=1 critical: rolling .20/.29, rolling-imp .40/.67, typed .24/.28, TierLedger .51/.60 (B=80/160).
 - TierLedger vs rolling-imp at f=1: +0.110 (B=80, p=.07), -0.070 (B=160, p=.25) -> tied.
+
+### 14B Heron (rerun) and pooled
+- Heron: delta_crit B=160 +0.123 (p=1e-4); f=1 .381, f=4 .663 (full .963/1.0). City +0.002. So the city null was domain-specific.
+- Pooled Heron+city: delta_crit +0.017 (B=80, n.s.), +0.062 (B=160, p=.005); incid -0.034 / +0.057. f=1 critical .207 / .423.
+- BH over 36 tests (`results/robust/bh_table_did.txt`): no earlier decision changes; 14B crit B160 and incid B160 significant.
