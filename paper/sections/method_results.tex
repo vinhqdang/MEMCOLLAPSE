@@ -30,6 +30,13 @@ Directly against rolling-imp, \ledger{} gains on single-mention critical claims 
 A capable summariser with room to spare follows the instruction to keep warnings; a weak summariser, or a tight budget, does not.
 \ledger{} matches or exceeds rolling-imp in all four model--budget settings.
 
+\paragraph{Held-out claim types.}
+Because \ledger{}'s labels and the typed headings match the benchmark's critical types, a gain could come from that match.
+On the held-out \emph{warehouse} domain, whose critical claims are commitments, exceptions, corrections and ownership, the frequency effect itself replicates for Qwen2.5-1.5B ($\delta_{\text{crit}}=+0.184$ at $B{=}160$, $p<10^{-6}$; single-mention claims keep 6\% of full-context accuracy against 52\% at $f{=}4$).
+\ledger{} raises single-mention critical accuracy over rolling by $+0.08$ and $+0.28$ (Qwen-1.5B, $B{=}80$ and $160$) and by $+0.31$ at both budgets for Qwen-7B (all $p<10^{-3}$), close to its gains on the original domains.
+Typed headings give no gain on single-mention claims ($-0.02$ to $+0.04$, n.s.), and rolling-imp again helps only Qwen-7B ($+0.20$ and $+0.38$), where it is statistically tied with \ledger{} ($+0.11$ and $-0.07$ for \ledger{}, n.s.).
+The extractor files the new claims under its existing labels, mostly warning and dissent, so the labels act as a coarse flag for importance rather than as a type that must match.
+
 \paragraph{Better memory, better decisions.}
 The gains carry over to the decision probes of \S\ref{sec:findings}.
 On single-mention critical claims at $B{=}160$, \ledger{} raises the rate of correct actions over rolling by $+0.26$ for Qwen-1.5B and $+0.51$ for Qwen-7B (both $p<10^{-25}$), and cuts Qwen-1.5B's lure rate by 6 points ($p<10^{-4}$); at $B{=}80$ the gains are $+0.05$ and $+0.45$.

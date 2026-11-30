@@ -127,3 +127,8 @@ Same rolling prompt and budget, Qwen2.5-1.5B and Qwen2.5-7B-nf4, four domains (`
 - rolling-imp and typed give no f=1 gain (-0.015..+0.015, n.s.); typed helps repeated critical claims only.
 - Cost: TierLedger incidental -0.114 vs rolling at B=160.
 - The extractor files the held-out claims under the existing labels (final kept types: warning 334, dissent 302, condition 62, decision 24), so the taxonomy works as a coarse importance flag rather than a precise type match.
+
+### Held-out domain, Qwen2.5-7B-nf4
+- Rolling: delta_crit -0.064 (B=80, p=.004), +0.061 (B=160, n.s.); full-context reader slope +0.056.
+- f=1 critical: rolling .20/.29, rolling-imp .40/.67, typed .24/.28, TierLedger .51/.60 (B=80/160).
+- TierLedger vs rolling-imp at f=1: +0.110 (B=80, p=.07), -0.070 (B=160, p=.25) -> tied.
