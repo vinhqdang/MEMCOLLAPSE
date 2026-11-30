@@ -33,7 +33,7 @@ A capable summariser with room to spare follows the instruction to keep warnings
 \paragraph{Held-out claim types.}
 Because \ledger{}'s labels and the typed headings match the benchmark's critical types, a gain could come from that match.
 On the held-out \emph{warehouse} domain, whose critical claims are commitments, exceptions, corrections and ownership, the frequency effect itself replicates for Qwen2.5-1.5B ($\delta_{\text{crit}}=+0.184$ at $B{=}160$, $p<10^{-6}$; single-mention claims keep 6\% of full-context accuracy against 52\% at $f{=}4$).
-\ledger{} raises single-mention critical accuracy over rolling by $+0.08$ and $+0.28$ (Qwen-1.5B, $B{=}80$ and $160$) and by $+0.31$ at both budgets for Qwen-7B (all $p<10^{-3}$), close to its gains on the original domains.
+\ledger{} raises single-mention critical accuracy over rolling by $+0.08$ and $+0.28$ (Qwen-1.5B, $B{=}80$ and $160$) and by $+0.31$ at both budgets for Qwen-7B (all $p<10^{-3}$): about the same as on the original domains for Qwen-1.5B, and smaller than there for Qwen-7B ($+0.50$ to $+0.54$).
 Typed headings give no gain on single-mention claims ($-0.02$ to $+0.04$, n.s.), and rolling-imp again helps only Qwen-7B ($+0.20$ and $+0.38$), where it is statistically tied with \ledger{} ($+0.11$ and $-0.07$ for \ledger{}, n.s.).
 The extractor files the new claims under its existing labels, mostly warning and dissent, so the labels act as a coarse flag for importance rather than as a type that must match.
 
@@ -46,7 +46,7 @@ rolling-imp matches \ledger{} only for Qwen-7B at $B{=}160$ ($+0.50$), and for Q
 Typed compaction raises critical accuracy overall but mainly for repeated claims: it is the most frequency-biased strategy at both model sizes (slope $+0.28$ and $+0.18$ per doubling at $B{=}160$, vs.\ $+0.09$ and $+0.05$ for \ledger{}).
 
 \paragraph{Ablations.}
-Eviction by support reproduces the frequency gradient (slope $+0.20$ to $+0.33$).
+Eviction by support reproduces the frequency gradient (slope $+0.13$ to $+0.33$).
 The middle tier for decisions helps most when the top tier must be evicted (Qwen-7B, $B{=}80$: $+0.18$ on single-mention claims over the flat tier, ledger-protected), adds $+0.05$ to $+0.06$ for Qwen-1.5B, and is neutral for Qwen-7B at $B{=}160$.
 Rendering provenance costs budget and lowers accuracy.
 Protecting critical claims costs incidental ones at the larger budget: relative to rolling, \ledger{} lowers incidental accuracy by $0.075$ (Qwen-1.5B) and $0.065$ (Qwen-7B) at $B{=}160$, and by at most $0.03$ at $B{=}80$; against rolling-imp it is slightly better on incidental claims for Qwen-7B.

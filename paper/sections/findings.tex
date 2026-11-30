@@ -42,7 +42,7 @@ At $B{=}80$ the gradient is compressed because the small model erases nearly eve
 
 \paragraph{Model differences.}
 Qwen2.5-7B shows the same pattern more weakly ($\delta_{\text{crit}}=+0.052$ at $B{=}160$), and so does Qwen2.5-14B on Heron and city ($+0.062$, $p=.005$; Heron $+0.12$, city $+0.00$).
-Scale raises the floor more than it removes the slope: the 14B summariser keeps 44\% of single-mention critical claims at $B{=}160$, against 17--18\% for the smaller Qwen models, but still loses more than half of what a full-context reader answers (96\%), and at $B{=}80$ it keeps 21\%.
+Scale raises the floor more than it removes the slope: the 14B summariser answers 42\% of single-mention critical probes correctly at $B{=}160$, against 17--18\% for the smaller Qwen models, but a full-context reader answers 96\%, and at $B{=}80$ the 14B memory gives 21\%.
 Gemma-4-E4B keeps critical claims far more often than incidental ones and shows a frequency effect on them only at $B{=}80$; on product at $B{=}160$ it fails differently, writing notes for the newest meeting only and keeping ${\sim}6\%$ of claims at every frequency.
 Phi-3.5-mini erases most claims regardless of frequency, and its full-context reader is itself frequency-sensitive (slope $+0.07$), so its $\delta$ is near zero or negative.
 Frequency bias thus appears when the summariser has no stronger cue to importance, and is strongest when a small model must compress hard.
@@ -51,15 +51,15 @@ Frequency bias thus appears when the summariser has no stronger cue to importanc
 Truncation keeps the latest $B$ words, which after the last mention rarely contain the claim; it sits at the floor set by an empty memory (0--19\%) and so rules out only a crude recency account.
 The stronger controls are the following three.
 \emph{First mention.} Under the spread schedule a repeated claim is also introduced earlier. The clustered schedule places all $f$ mentions in the sessions just before $L$, so a four-mention claim enters memory later than a single-mention one; $\delta_{\text{crit}}$ remains $+0.155$.
-\emph{Specification.} With dialogue fixed effects, a control for the frequencies of the other claims in the dialogue (which compete for the same budget), fixed effects for checkpoint and time since last mention, or clustering by Latin-square block, the pooled Qwen estimates in Table~\ref{tab:did} are unchanged to three decimals and no significance decision changes.
+\emph{Specification.} With dialogue fixed effects, a control for the frequencies of the other claims in the dialogue (which compete for the same budget), fixed effects for checkpoint and time since last mention, or clustering by Latin-square block, the pooled Qwen2.5-1.5B and 7B estimates in Table~\ref{tab:did} are unchanged to three decimals and no significance decision changes.
 \emph{Wording.} Repeated claims expose more paraphrases, but their maximum content-word overlap with the probe rises only from 0.76 to 0.80 on average from $f{=}1$ to $f{=}4$, while full-context accuracy is flat.
 
 \paragraph{One compression is enough.}
 Is the gradient built up over rounds, or present the first time the transcript is compressed?
 On all four domains, we give the same model the rolling prompt with an empty memory and the whole transcript up to each checkpoint ($t\in\{4,8,12,16\}$), once, at the same budget; these tests lie outside the family of Table~\ref{tab:did}.
 This one-shot summary already shows the gradient, and more steeply than rolling memory: $\delta_{\text{crit}}=+0.251$ for Qwen2.5-1.5B and $+0.264$ for Qwen2.5-7B at $B{=}160$ (both $p<10^{-90}$; rolling $+0.176$ and $+0.052$).
-Single-mention critical claims fare about the same in both (one-shot 15\% and 14\% correct; rolling 17\% and 18\%).
-What differs is the repeated claims: at $f{=}4$ one-shot keeps 67\% and 72\%, rolling 54\% and 34\%, and the gap grows with the number of rewrites for Qwen2.5-7B.
+Single-mention critical claims fare about the same in both at $B{=}160$ (one-shot 15\% and 14\% correct; rolling 17\% and 18\%), and worse under one-shot at $B{=}80$.
+What differs is the repeated claims: at $f{=}4$ one-shot keeps 67\% and 72\%, rolling 54\% and 34\%, and for Qwen2.5-7B at $B{=}160$ the gap grows with the number of rewrites.
 So the frequency bias enters at compression, and iteration does not create it; rewriting the notes again and again then erodes the repeated claims as well, which flattens the slope without bringing back what was said once.
 
 \paragraph{Naturalised dialogues.}
