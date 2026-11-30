@@ -119,3 +119,11 @@ Same rolling prompt and budget, Qwen2.5-1.5B and Qwen2.5-7B-nf4, four domains (`
 - 14B shows no frequency effect on critical claims; it ranks by type (incidental f=1 .048, critical f=1 .465), like Gemma.
 - It still loses about half of single-mention critical claims at B=160 (.465 vs .952 full) and most at B=80 (.147).
 - Incidental B=160 still has a gradient (.048 -> .185, DiD +0.046, p=.039).
+
+## Held-out domain (warehouse; commitment / exception / correction / ownership), Qwen2.5-1.5B
+
+- Frequency effect replicates: delta_crit B=160 +0.184 (p=1e-7), delta_inc +0.206; B=80 +0.035 (n.s.). Rolling f=1 critical .051 vs f=4 .521 (full .894 / .996).
+- TierLedger f=1 critical gain over rolling: +0.077 (B=80, p=7e-4), +0.282 (B=160, p=2e-8) -- same size as in-taxonomy domains (+0.049 / +0.262).
+- rolling-imp and typed give no f=1 gain (-0.015..+0.015, n.s.); typed helps repeated critical claims only.
+- Cost: TierLedger incidental -0.114 vs rolling at B=160.
+- The extractor files the held-out claims under the existing labels (final kept types: warning 334, dissent 302, condition 62, decision 24), so the taxonomy works as a coarse importance flag rather than a precise type match.
