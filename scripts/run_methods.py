@@ -44,6 +44,8 @@ def main() -> None:
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--dtype", choices=["bfloat16", "float16", "float32"], default="bfloat16")
     ap.add_argument("--4bit", dest="four_bit", action="store_true")
+    ap.add_argument("--lean", action="store_true",
+                    help="probe memories only at the full-context checkpoints (4, 8, 12, last)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
@@ -56,6 +58,7 @@ def main() -> None:
                     load_in_4bit=args.four_bit)
     tag = f"{args.name}_{args.model.split('/')[-1]}" + ("-nf4" if args.four_bit else "")
     out = Path(args.out)
+    cps = {4, 8, 12, args.sessions} if args.lean else None
     for strat in args.strategies:
         final = {k: out / f"{k}_{tag}_{strat}.jsonl" for k in ("probes", "memories")}
         # write to .partial files; earlier complete results survive a crash mid-run
@@ -66,7 +69,8 @@ def main() -> None:
         for b in args.budgets:
             mems, stats = run_strategy(strat, model, bank, dialogues, b, args.batch_size)
             save_memories(dialogues, mems, strat, b, args.model, mem_path)
-            save_records(probe_all(model, bank, dialogues, mems, strat, b, args.batch_size),
+            save_records(probe_all(model, bank, dialogues, mems, strat, b, args.batch_size,
+                                   checkpoints=cps),
                          probes_path)
             all_stats[b] = stats
             logging.info("%s budget %d done %s", strat, b, stats)
