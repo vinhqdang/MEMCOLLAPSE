@@ -26,7 +26,8 @@ Losing a single-mention warning also changes decisions: Qwen2.5-1.5B proceeds as
 
 This suggests removing the retention decision from the summariser.
 \ledger{} extracts claims from each new session without showing the model its own notes, merges paraphrases in code, and, when space runs out, evicts by claim type rather than by how often a claim was repeated.
-At equal budget it raises single-mention critical accuracy over rolling summarisation in every setting we test and is never significantly worse than a summariser prompted to keep warnings (rolling-imp); prompting alone closes the gap only for Qwen2.5-7B with budget to spare.
+At equal budget it raises single-mention critical accuracy over rolling summarisation in every setting we test.
+Against a summariser prompted to keep warnings (rolling-imp), it is ahead or tied for Qwen2.5-1.5B and 7B but behind for Qwen2.5-14B: the larger the summariser, the more an instruction suffices, so moving the decision into code pays off for small summarisers and tight budgets.
 
 \paragraph{Contributions.}
 \begin{itemize}

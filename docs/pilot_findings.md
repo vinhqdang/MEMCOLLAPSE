@@ -137,3 +137,18 @@ Same rolling prompt and budget, Qwen2.5-1.5B and Qwen2.5-7B-nf4, four domains (`
 - Heron: delta_crit B=160 +0.123 (p=1e-4); f=1 .381, f=4 .663 (full .963/1.0). City +0.002. So the city null was domain-specific.
 - Pooled Heron+city: delta_crit +0.017 (B=80, n.s.), +0.062 (B=160, p=.005); incid -0.034 / +0.057. f=1 critical .207 / .423.
 - BH over 36 tests (`results/robust/bh_table_did.txt`): no earlier decision changes; 14B crit B160 and incid B160 significant.
+
+## Qwen2.5-14B NF4 methods (rolling-imp, ledger-tier; Heron + city, lean checkpoints)
+
+Single-mention critical accuracy (pooled; full context .96):
+
+| B | rolling | rolling-imp | ledger-tier |
+|---|---|---|---|
+| 80 | .21 | .63 | .51 |
+| 160 | .42 | .82 | .65 |
+
+- ledger-tier vs rolling, f=1 critical: +0.30 (B80), +0.23 (B160), p<1e-5; city B160 alone +0.04 n.s.
+- ledger-tier vs rolling-imp, f=1 critical: -0.12 (p=.01), -0.17 (p<1e-5); all critical -0.18 / -0.16.
+- Per domain: Heron f=1 gap vs rolling-imp n.s. (-0.08/-0.07, p=.16); city -0.15 (p=.03) / -0.27 (p<1e-6).
+- rolling-imp at B160 scales .21 (1.5B) -> .70 (7B) -> .82 (14B); ledger-tier .48 -> .71 -> .65. Ledger stats (evictions of protected items, kept items) look like 7B, so the plateau is not a 14B-specific failure.
+- Paper: tab:f1 gains 14B columns; abstract/intro/discussion/limitations now say ledger's advantage over the prompt holds for 1.5B/7B and reverses at 14B.

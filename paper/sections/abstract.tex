@@ -6,7 +6,7 @@ Across four domains, a warning, precondition or objection voiced once is far les
 The effect is absent under truncation, and it survives a schedule that removes the first-mention confound, naturalised dialogues, and a fixed external reader, so it lives in the memory rather than in the model that reads it.
 A single summary of the whole transcript loses single-mention claims at least as often, so the bias enters at compression; iteration does not create it, and later rewriting wears down even repeated claims.
 Losing such a claim also changes decisions: agents proceed past forgotten warnings or leave the decision unmade.
-Prompting the summariser to preserve warnings helps the 7B model but hardly the 1.5B one.
+Prompting the summariser to preserve warnings helps the 7B and 14B models but hardly the 1.5B one.
 We propose \ledger{}, which extracts claims from each new session, merges paraphrases in code, and evicts by claim type rather than by repetition.
-At equal word budget it recovers 6--54 points of accuracy on single-mention critical claims over rolling summarisation, with large gains also on a held-out domain whose claim types it was not designed for, and is never significantly worse than the prompted baseline.
+At equal word budget it recovers 6--54 points of accuracy on single-mention critical claims over rolling summarisation, with large gains also on a held-out domain whose claim types it was not designed for, and is never significantly worse than the prompted baseline with the 1.5B and 7B summarisers; with a 14B summariser, which follows the prompt well, the prompt alone keeps more.
 \end{abstract}

@@ -2,33 +2,39 @@
 \label{sec:method-results}
 
 \begin{table}[t]
-\centering\small\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccc}
+\centering\small\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
- & \multicolumn{2}{c}{Qwen-1.5B (4 dom.)} & \multicolumn{2}{c}{Qwen-7B (3 dom.)} \\
-Strategy & $B{=}80$ & $B{=}160$ & $B{=}80$ & $B{=}160$ \\
+ & \multicolumn{2}{c}{1.5B (4 dom.)} & \multicolumn{2}{c}{7B (3 dom.)} & \multicolumn{2}{c}{14B (2 dom.)} \\
+Strategy & 80 & 160 & 80 & 160 & 80 & 160 \\
 \midrule
-rolling          & .17 & .17 & .12 & .17 \\
-rolling-imp      & .18 & .21 & .40 & .70 \\
-typed            & .20 & .19 & .31 & .46 \\
-ace              & .13 & .22 & .03 & .13 \\
-ledger-protected & .18 & .42 & .44 & .71 \\
-\ledger{}        & \textbf{.23} & \textbf{.48} & \textbf{.62} & \textbf{.71} \\
+rolling          & .17 & .17 & .12 & .17 & .21 & .42 \\
+rolling-imp      & .18 & .21 & .40 & .70 & \textbf{.63} & \textbf{.82} \\
+typed            & .20 & .19 & .31 & .46 & -- & -- \\
+ace              & .13 & .22 & .03 & .13 & -- & -- \\
+ledger-protected & .18 & .42 & .44 & \textbf{.71} & -- & -- \\
+\ledger{}        & \textbf{.23} & \textbf{.48} & \textbf{.62} & \textbf{.71} & .51 & .65 \\
 \midrule
-full context     & .96 & .96 & .94 & .94 \\
+full context     & .96 & .96 & .94 & .94 & .96 & .96 \\
 \bottomrule
 \end{tabular}
-\caption{Accuracy on single-mention critical claims after their last mention, at the checkpoints where full context was also probed. Qwen-7B is evaluated on Heron, city and science (product was omitted to save compute). 95\% dialogue-clustered bootstrap CIs are within $\pm$0.045 for Qwen-1.5B ($n{=}1092$ per cell) and $\pm$0.065 for Qwen-7B ($n{=}819$).}
+\caption{Accuracy on single-mention critical claims after their last mention, at the checkpoints where full context was also probed, by Qwen2.5 summariser and word budget $B$; bold marks the best strategy in each column. Qwen-7B is evaluated on Heron, city and science (product was omitted to save compute), Qwen-14B on Heron and city with rolling-imp and \ledger{} only. 95\% dialogue-clustered bootstrap CIs are within $\pm$0.045 for Qwen-1.5B ($n{=}1092$ per cell), $\pm$0.065 for Qwen-7B ($n{=}819$) and $\pm$0.075 for Qwen-14B ($n{=}546$).}
 \label{tab:f1}
 \end{table}
 
 \paragraph{\ledger{} rescues single-mention claims.}
-Table~\ref{tab:f1} reads off the target cell. Against rolling on the same cells, \ledger{} raises single-mention critical accuracy by $+0.315$ (Qwen-1.5B, $B{=}160$, $p<10^{-30}$) and $+0.50$ to $+0.54$ (Qwen-7B, both budgets), and is significant in every domain at $B{=}160$.
+Table~\ref{tab:f1} reads off the target cell. Against rolling on the same cells, \ledger{} raises single-mention critical accuracy by $+0.315$ (Qwen-1.5B, $B{=}160$, $p<10^{-30}$) and $+0.50$ to $+0.54$ (Qwen-7B, both budgets), and is significant in every domain at $B{=}160$ for both models.
 
 \paragraph{When the prompt fix is enough.}
 Directly against rolling-imp, \ledger{} gains on single-mention critical claims at Qwen-1.5B ($+0.05$ at $B{=}80$, $+0.28$ at $B{=}160$) and at Qwen-7B with $B{=}80$ ($+0.22$); at Qwen-7B with $B{=}160$ the two are tied ($+0.02$, n.s.).
 A capable summariser with room to spare follows the instruction to keep warnings; a weak summariser, or a tight budget, does not.
-\ledger{} is never significantly worse than rolling-imp in the four model--budget settings, and ahead in the other three.
+For these two models, \ledger{} is never significantly worse than rolling-imp, and ahead in three of the four model--budget settings.
+
+\paragraph{A larger summariser follows the prompt.}
+The trend continues at Qwen2.5-14B and reverses the ranking.
+\ledger{} still beats rolling on single-mention critical claims ($+0.30$ at $B{=}80$, $+0.23$ at $B{=}160$, both $p<10^{-5}$; on city at $B{=}160$ the gain is $+0.04$, n.s.), but rolling-imp beats \ledger{} by $0.12$ ($B{=}80$, $p=.01$) and $0.17$ ($B{=}160$, $p<10^{-5}$), and by $0.16$ to $0.18$ on critical claims of all frequencies.
+Across sizes, rolling-imp's single-mention accuracy at $B{=}160$ climbs from .21 to .70 to .82, while \ledger{}'s stays between .48 and .71 (Table~\ref{tab:f1}): the prompt gets better as the summariser does, while \ledger{}, whose policy and labels are fixed, gains little beyond 7B.
+\ledger{}'s advantage is therefore one for small summarisers and tight budgets, where agents running locally or at scale often operate; a summariser large enough to follow the instruction is better served by the instruction.
 
 \paragraph{Held-out claim types.}
 Because \ledger{}'s labels and the typed headings match the benchmark's critical types, a gain could come from that match.

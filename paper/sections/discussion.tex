@@ -15,8 +15,8 @@ Benchmarks that ask about facts restated near the question, or that average over
 We recommend that memory evaluations report accuracy by mention frequency and by claim type, and probe after the last mention.
 
 \paragraph{Where the decision belongs.}
-Prompting and typed headings help only in part (\S\ref{sec:method-results}).
-Both leave the decision of what to keep with the model, and both inherit its bias.
+Prompting and typed headings leave the decision of what to keep with the model.
+That works when the model follows the instruction, as Qwen2.5-14B does, and fails when it falls back on repetition, as the smaller models do (\S\ref{sec:method-results}).
 \ledger{} moves that decision into code: the model only extracts from the current session, and a fixed policy decides what to evict.
 Our ablations, which all share one extractor, point to the eviction policy: the same extracted claims evicted by support reproduce the frequency gradient.
 Our results suggest that eviction should not use support: in a meeting, the majority thread always has it.

@@ -1,0 +1,75 @@
+{
+  "80": {
+    "claims": 2954,
+    "lines_new": 2377,
+    "lines_merged": 577,
+    "lines_bad": 36,
+    "truncated_outputs": 0,
+    "evicted": 1965,
+    "evicted_protected": 309,
+    "empty_ledgers": 0,
+    "kept_items_final": 412,
+    "kept_types_final": {
+      "condition": 233,
+      "warning": 97,
+      "dissent": 68,
+      "decision": 7,
+      "status": 7
+    },
+    "bad_per_session": [
+      3,
+      3,
+      2,
+      5,
+      2,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2
+    ]
+  },
+  "160": {
+    "claims": 2954,
+    "lines_new": 2009,
+    "lines_merged": 945,
+    "lines_bad": 36,
+    "truncated_outputs": 0,
+    "evicted": 1149,
+    "evicted_protected": 2,
+    "empty_ledgers": 0,
+    "kept_items_final": 860,
+    "kept_types_final": {
+      "condition": 235,
+      "warning": 148,
+      "decision": 105,
+      "status": 226,
+      "other": 55,
+      "dissent": 91
+    },
+    "bad_per_session": [
+      3,
+      3,
+      2,
+      5,
+      2,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2
+    ]
+  }
+}
